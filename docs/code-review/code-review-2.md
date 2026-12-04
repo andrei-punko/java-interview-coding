@@ -7,3 +7,7 @@ public class DirectoryFolder {
     private List<DirectoryFolder> subFolders;
 }
 ```
+
+## Solution
+
+See [code-review-2-solution.md](code-review-2-solution.md).

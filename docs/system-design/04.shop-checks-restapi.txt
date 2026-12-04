@@ -8,7 +8,7 @@ request: {
 }
 201
 
-** Get check by id
+** Update check (add items)
 PUT /api/v1/check/{id}
 request: {
 	"items": [
@@ -27,7 +27,7 @@ request: {
 }
 200
 
-** Delete check
+** Delete item from check
 DELETE /api/v1/check/{id}/{item_id}
 204
 

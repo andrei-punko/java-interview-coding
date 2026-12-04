@@ -49,9 +49,15 @@ Check appropriate [video](https://youtu.be/GjDF_LdwYHU) on YouTube
 
 ## Coding interview materials
 
-The [docs](docs) folder contains some
-notes about interview preparation and useful links.
-We can perceive materials in this folder as project backlog or "box with other stuff"
+The [docs](docs) folder contains interview preparation notes and materials: useful links,
+a task backlog with solution status, code-review and system-design exercises.
+See the [docs index](docs/README.md) for the full list:
+
+- [Preparation to interview](docs/preparation-to-interview.md)
+- [Tasks](docs/tasks.md)
+- [Quick list of tasks with solutions](docs/quick-list-of-tasks.md)
+- [Code review](docs/code-review)
+- [System design](docs/system-design)
 
 ## Appendix. Verbal interview materials
 

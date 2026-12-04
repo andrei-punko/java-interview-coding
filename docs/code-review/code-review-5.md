@@ -62,3 +62,7 @@ public class ReceiptDto {
 
 public enum ReceiptSource { DISCOUNT, SELL, REFUND}
 ```
+
+## Solution
+
+See [code-review-5-solution-by-AI.docx](code-review-5-solution-by-AI.docx).

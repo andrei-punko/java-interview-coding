@@ -12,8 +12,8 @@ APPLICATION FAILED TO START
 Description:
 
 Parameter 0 of constructor in by.andd3dfx.templateapp.service.review.CommonService required a single bean, but 2 were found:
-        - infoService: defined in file [C:\Work\Personal\spring-boot-3-template\target\classes\by\andd3dfx\templateapp\service\review\executors\InfoService.class]
-        - requestService: defined in file [C:\Work\Personal\spring-boot-3-template\target\classes\by\andd3dfx\templateapp\service\review\executors\RequestService.class]
+        - infoService: defined in file [.../service/review/executors/InfoService.class]
+        - requestService: defined in file [.../service/review/executors/RequestService.class]
 ```
 
 ## Solution
