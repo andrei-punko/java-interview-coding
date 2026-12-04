@@ -26,8 +26,6 @@ import lombok.NoArgsConstructor;
  * Output: false
  * Explanation: The root node's value is 5 but its right child's value is 4.
  * </pre>
- *
- * @see <a href="https://youtu.be/KjOS_eCSaW8">Video solution</a>
  */
 public class ValidateBinarySearchTree {
 
