@@ -1,4 +1,4 @@
-package by.andd3dfx.game;
+package by.andd3dfx.game.adventofcode.y2015;
 
 import lombok.SneakyThrows;
 import org.apache.commons.lang3.math.NumberUtils;
@@ -28,8 +28,6 @@ import java.util.List;
  *
  * Your puzzle answer was 1598415.
  * </pre>
- *
- * @see <a href="https://youtu.be/RRyUtaNnntI">Video solution</a>
  */
 public class IWasToldThereWouldBeNoMath {
 

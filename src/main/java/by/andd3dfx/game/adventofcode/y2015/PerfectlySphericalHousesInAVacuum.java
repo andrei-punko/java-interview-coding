@@ -1,4 +1,4 @@
-package by.andd3dfx.game;
+package by.andd3dfx.game.adventofcode.y2015;
 
 import lombok.SneakyThrows;
 
@@ -43,9 +43,6 @@ import java.util.Set;
  *
  * Your puzzle answer was 2341.
  *  </pre>
- *
- * @see <a href="https://youtu.be/NGsUsBGIrYA">Video solution, Part 1</a>
- * @see <a href="https://youtu.be/V5fPufcno8Q">Video solution, Part 2</a>
  */
 public class PerfectlySphericalHousesInAVacuum {
 

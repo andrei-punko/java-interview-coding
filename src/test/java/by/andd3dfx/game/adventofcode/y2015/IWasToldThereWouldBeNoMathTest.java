@@ -1,4 +1,4 @@
-package by.andd3dfx.game;
+package by.andd3dfx.game.adventofcode.y2015;
 
 import org.junit.jupiter.api.Test;
 

@@ -1,4 +1,4 @@
-package by.andd3dfx.game;
+package by.andd3dfx.game.adventofcode.y2025;
 
 import lombok.SneakyThrows;
 import org.apache.commons.lang3.StringUtils;
@@ -79,9 +79,6 @@ import java.util.function.Function;
  *
  * Your puzzle answer was 31755323497.
  * </pre>
- *
- * @see <a href="https://youtu.be/qUsIi-084Xg">Video solution, Part 1</a>
- * @see <a href="https://youtu.be/m45uHY63ZqI">Video solution, Part 2</a>
  */
 public class GiftShop {
 

@@ -1,4 +1,4 @@
-package by.andd3dfx.game;
+package by.andd3dfx.game.adventofcode.y2025;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -107,9 +107,6 @@ import java.io.InputStreamReader;
  *
  * Your puzzle answer was 6496.
  * </pre>
- *
- * @see <a href="https://youtu.be/NGsUsBGIrYA">Video solution, part 1</a>
- * @see <a href="https://youtu.be/V5fPufcno8Q">Video solution, part 2</a>
  */
 public class SecretEntrance {
 

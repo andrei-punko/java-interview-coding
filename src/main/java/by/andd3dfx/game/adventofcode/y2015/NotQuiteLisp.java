@@ -1,4 +1,4 @@
-package by.andd3dfx.game;
+package by.andd3dfx.game.adventofcode.y2015;
 
 import lombok.SneakyThrows;
 
@@ -46,9 +46,6 @@ import java.io.InputStreamReader;
  *
  * What is the position of the character that causes Santa to first enter the basement?
  * </pre>
- *
- * @see <a href="https://youtu.be/7En4RJa6384">Video solution, Part 1</a>
- * @see <a href="https://youtu.be/8YI5GRQTltw">Video solution, Part 2</a>
  */
 public class NotQuiteLisp {
 
