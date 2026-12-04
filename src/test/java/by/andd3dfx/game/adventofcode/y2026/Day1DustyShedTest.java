@@ -9,7 +9,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 class Day1DustyShedTest {
 
     @Test
-    void analyze() throws IOException {
-        assertThat(Day1DustyShed.analyze("/game/y2026-day1_dusty_shed.txt")).isEqualTo(186276);
+    void analyzePart1() throws IOException {
+        assertThat(Day1DustyShed.analyzePart1("/game/y2026-day1_dusty_shed.txt")).isEqualTo(186276);
+    }
+
+    @Test
+    void analyzePart2() throws IOException {
+        assertThat(Day1DustyShed.analyzePart2("/game/y2026-day1_dusty_shed.txt")).isEqualTo(193050);
     }
 }

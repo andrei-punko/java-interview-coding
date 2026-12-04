@@ -1,12 +1,12 @@
 package by.andd3dfx.game.adventofcode.y2026;
 
-import by.andd3dfx.game.SecretEntrance;
-
+import javax.annotation.Nonnull;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -72,12 +72,34 @@ import java.util.stream.Collectors;
  * (Multiplying these IDs together gives 186276.)
  *
  * Analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?
+ *
+ * --- Part Two ---
+ *
+ * That worked perfectly! The Elves quickly locate all the contraptions, apparatuses, and gizmos they need.
+ *
+ * While they're loaded onto the train, you go to help the Elves looking for the remaining three types of things they need:
+ * thingamabobs, thingamajigs, and screws. One of the Elves vaguely recalls her grandfather complaining about how he had to walk all
+ * the way across the shed every time he needed a thingamajig, thingamabob, or a screw, since there were always so few containers of each.
+ *
+ * This time, you'll need to identify the three least common IDs in the list. In the example list above, the three least common IDs are
+ * 45, 78, and 55; these multiply together to produce 193050.
+ *
+ * Analyze your list of IDs again. What do you get if you multiply together the three IDs which appear least often?
  * </pre>
  */
 public class Day1DustyShed {
 
-    public static long analyze(String filePathName) throws IOException {
-        InputStream inputStream = SecretEntrance.class.getResourceAsStream(filePathName);
+    public static long analyzePart1(String filePathName) throws IOException {
+        return analyze(filePathName, (o1, o2) -> Long.compare(o2.getValue(), o1.getValue()));
+    }
+
+    public static long analyzePart2(String filePathName) throws IOException {
+        return analyze(filePathName, Comparator.comparingLong(Map.Entry::getValue));
+    }
+
+    @Nonnull
+    private static Long analyze(String filePathName, Comparator<Map.Entry<Long, Long>> entryComparator) throws IOException {
+        InputStream inputStream = Day1DustyShed.class.getResourceAsStream(filePathName);
         List<String> lines = readFromInputStream(inputStream);
 
         var freqMap = lines.stream()
@@ -87,9 +109,9 @@ public class Day1DustyShed {
             ));
 
         return freqMap.entrySet().stream()
-            .sorted((o1, o2) -> Math.toIntExact((o2.getValue() - o1.getValue()))).limit(3)
+            .sorted(entryComparator).limit(3)
             .map(Map.Entry::getKey)
-            .reduce((aLong, aLong2) -> aLong * aLong2)
+            .reduce((key1, key2) -> key1 * key2)
             .orElseThrow();
     }
 
