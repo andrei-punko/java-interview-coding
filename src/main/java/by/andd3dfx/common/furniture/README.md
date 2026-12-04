@@ -89,12 +89,12 @@ Use next tests to check validity:
 
 ```java
 
-@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+@TestMethodOrder(MethodOrderer.MethodName.class)
 public class FurnitureOrderFirstTest {
 
     private static FurnitureOrder furnitureFactory;
 
-    @BeforeClass
+    @BeforeAll
     public static void initiate() {
         furnitureFactory = new FurnitureOrder();
     }
@@ -138,12 +138,12 @@ public class FurnitureOrderFirstTest {
     }
 }
 
-@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+@TestMethodOrder(MethodOrderer.MethodName.class)
 public class FurnitureOrderSecondTest {
 
     private static FurnitureOrder furnitureFactory;
 
-    @BeforeClass
+    @BeforeAll
     public static void initiate() {
         furnitureFactory = new FurnitureOrder();
     }
