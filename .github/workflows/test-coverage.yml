@@ -18,7 +18,7 @@ jobs:
           cache: gradle
 
       - name: Build with Gradle Wrapper
-        run: ./gradlew githubWorkflowTest
+        run: ./gradlew test
 
       - name: Generate JaCoCo Badge
         uses: cicirello/jacoco-badge-generator@v2

@@ -5,6 +5,8 @@ import lombok.SneakyThrows;
 
 import java.util.ArrayList;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 
 /**
  * <pre>
@@ -45,6 +47,8 @@ import java.util.concurrent.CompletableFuture;
  */
 public class AddMultithreading {
 
+    private static final Executor EXECUTOR = Executors.newVirtualThreadPerTaskExecutor();
+
     public static class Aggregator {
         private SystemA systemA;
         private SystemB systemB;
@@ -70,8 +74,8 @@ public class AddMultithreading {
 
         @SneakyThrows
         public Object doRequest() {
-            var futureA = CompletableFuture.supplyAsync(() -> systemA.doRequest());
-            var futureB = CompletableFuture.supplyAsync(() -> systemB.doRequest());
+            var futureA = CompletableFuture.supplyAsync(() -> systemA.doRequest(), EXECUTOR);
+            var futureB = CompletableFuture.supplyAsync(() -> systemB.doRequest(), EXECUTOR);
 
             return futureA
                 .thenCombine(futureB, Aggregator::aggregate)
@@ -82,13 +86,13 @@ public class AddMultithreading {
         public Object doRequest10() {
             var futures = new ArrayList<CompletableFuture<Object>>();
             for (var system : aSystems) {
-                futures.add(CompletableFuture.supplyAsync(() -> system.doRequest()));
+                futures.add(CompletableFuture.supplyAsync(() -> system.doRequest(), EXECUTOR));
             }
             for (var system : bSystems) {
-                futures.add(CompletableFuture.supplyAsync(() -> system.doRequest()));
+                futures.add(CompletableFuture.supplyAsync(() -> system.doRequest(), EXECUTOR));
             }
 
-            var resultFuture = CompletableFuture.supplyAsync(() -> "");
+            var resultFuture = CompletableFuture.completedFuture("");
             for (var future : futures) {
                 resultFuture = resultFuture.thenCombine(
                     future, Aggregator::aggregate

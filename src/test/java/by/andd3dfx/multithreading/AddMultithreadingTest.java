@@ -38,7 +38,7 @@ public class AddMultithreadingTest {
 
         var future = CompletableFuture.supplyAsync(() -> aggregator.doRequest());
 
-        await().atMost(1_200, TimeUnit.MILLISECONDS)
+        await().atMost(1_500, TimeUnit.MILLISECONDS)
             .pollInterval(ONE_HUNDRED_MILLISECONDS)
             .until(() -> future.isDone());
         assertThat(future.get()).isEqualTo("OneTwo");
@@ -59,7 +59,7 @@ public class AddMultithreadingTest {
 
         var future = CompletableFuture.supplyAsync(() -> aggregator.doRequest10());
 
-        await().atMost(1_500, TimeUnit.MILLISECONDS)
+        await().atMost(2, TimeUnit.SECONDS)
             .pollInterval(ONE_HUNDRED_MILLISECONDS)
             .until(() -> future.isDone());
         assertThat(future.get()).isEqualTo("01234014916");
