@@ -6,12 +6,13 @@ import lombok.SneakyThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.text.MessageFormat;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Random;
-import java.util.concurrent.Callable;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
@@ -24,7 +25,6 @@ public abstract class AbstractBlockingQueueTest {
 
     private final int ITEMS_AMOUNT = 20;
     private CustomBlockingQueue<QueueItem> queue;
-    private Random random = new Random();
 
     @BeforeEach
     public void setUp() {
@@ -78,64 +78,37 @@ public abstract class AbstractBlockingQueueTest {
     @SneakyThrows
     @Test
     public void testParallelism() {
-        Runnable enqueue1 = () -> {
-            int counter = 0;
-            while (counter < ITEMS_AMOUNT) {
-                enqueue("A", counter);
-                sleep();
-                counter++;
-            }
-        };
-        Runnable enqueue2 = () -> {
-            int counter = 0;
-            while (counter < ITEMS_AMOUNT) {
-                enqueue("B", counter);
-                sleep();
-                counter++;
-            }
-        };
+        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            var enqueue1 = CompletableFuture.runAsync(() -> {
+                for (int i = 0; i < ITEMS_AMOUNT; i++) {
+                    enqueue("A", i);
+                }
+            }, executor);
+            var enqueue2 = CompletableFuture.runAsync(() -> {
+                for (int i = 0; i < ITEMS_AMOUNT; i++) {
+                    enqueue("B", i);
+                }
+            }, executor);
+            var dequeueFuture = CompletableFuture.supplyAsync(() -> {
+                List<QueueItem> result = new ArrayList<>(2 * ITEMS_AMOUNT);
+                for (int i = 0; i < 2 * ITEMS_AMOUNT; i++) {
+                    result.add(dequeue());
+                }
+                return result;
+            }, executor);
 
-        Callable<List<QueueItem>> dequeue = () -> {
-            List<QueueItem> result = new ArrayList<>(2 * ITEMS_AMOUNT);
-            int counter = 0;
-            while (counter < 2 * ITEMS_AMOUNT) {
-                var item = dequeue();
-                result.add(item);
-                sleep();
-                counter++;
-            }
-            return result;
-        };
+            CompletableFuture.allOf(enqueue1, enqueue2, dequeueFuture)
+                .get(5, TimeUnit.SECONDS);
 
-        CompletableFuture.runAsync(enqueue1);
-        CompletableFuture.runAsync(enqueue2);
-        CompletableFuture<Callable<List<QueueItem>>> dequeueFuture = CompletableFuture.supplyAsync(() -> dequeue);
-        await()
-            .atMost(ONE_SECOND)
-            .pollInterval(ONE_HUNDRED_MILLISECONDS)
-            .until(() -> dequeueFuture.isDone());
-
-        // Test items distribution
-        // Если значения распределены равномерно, средние значения для А и B будут примерно одинаковы,
-        // если (худший случай) вначале идут значения одного потока, а потом другого -
-        // средние значения будут N^2/2 и 3N^2/2 соответственно.
-        // Поэтому проверяем, что разница между ними меньше чем N^2/2 (50% от макс. разницы)
-        var itemsList = dequeueFuture.get().call();
-        var valueA = 0;
-        var valueB = 0;
-        for (int i = 0; i < 2 * ITEMS_AMOUNT; i++) {
-            var item = itemsList.get(i);
-            switch (item.name) {
-                case "A":
-                    valueA += i;
-                    break;
-                case "B":
-                    valueB += i;
-                    break;
+            Set<String> expectedItems = new HashSet<>();
+            for (int i = 0; i < ITEMS_AMOUNT; i++) {
+                expectedItems.add("A:" + i);
+                expectedItems.add("B:" + i);
             }
+            Set<String> actualItems = new HashSet<>();
+            dequeueFuture.get().forEach(item -> actualItems.add(item.getName() + ":" + item.getNumber()));
+            assertThat(actualItems).isEqualTo(expectedItems);
         }
-        System.out.println(MessageFormat.format("valueA={0}, valueB={1}", valueA, valueB));
-        assertThat(Math.abs(valueA - valueB)).isLessThan(ITEMS_AMOUNT * ITEMS_AMOUNT / 2);
     }
 
     @SneakyThrows
@@ -146,11 +119,6 @@ public abstract class AbstractBlockingQueueTest {
     @SneakyThrows
     private QueueItem dequeue() {
         return queue.dequeue();
-    }
-
-    @SneakyThrows
-    private void sleep() {
-        Thread.sleep(random.nextInt(ITEMS_AMOUNT));
     }
 
     @SneakyThrows

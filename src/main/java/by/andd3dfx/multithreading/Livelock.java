@@ -13,7 +13,7 @@ public class Livelock {
     @Setter
     @AllArgsConstructor
     public static class Spoon {
-        private Eater owner;
+        private volatile Eater owner;
 
         public synchronized void use() {
             System.out.printf("%s has eaten!", owner.getName());
@@ -23,7 +23,7 @@ public class Livelock {
     @Getter
     public static class Eater {
         private String name;
-        private boolean isHungry;
+        private volatile boolean isHungry;
 
         public Eater(String n) {
             name = n;
@@ -37,7 +37,8 @@ public class Livelock {
                     try {
                         Thread.sleep(10);
                     } catch (InterruptedException e) {
-                        continue;
+                        Thread.currentThread().interrupt();
+                        return;
                     }
                     continue;
                 }
