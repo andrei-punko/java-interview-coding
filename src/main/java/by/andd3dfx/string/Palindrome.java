@@ -48,7 +48,7 @@ public class Palindrome {
         String[] words = string.split(",?\\s");
         for (String word : words) {
             if (isPalindromeIgnoreCase(word)) {
-                string = string.replace(word, "");
+                string = string.replaceAll("\\b" + word + "\\b", "");
             }
         }
         return string
@@ -63,12 +63,14 @@ public class Palindrome {
     public static String removeNthPalindrome(String string, int n) {
         String[] words = string.split(",?\\s");
         int counter = 0;
+        int offset = 0;
         for (String word : words) {
+            var wordIndex = string.indexOf(word, offset);
+            offset = wordIndex + word.length();
             if (isPalindromeIgnoreCase(word)) {
                 counter++;
                 if (counter == n) {
-                    return string
-                        .replace(word, "")
+                    return (string.substring(0, wordIndex) + string.substring(offset))
                         .replaceAll("(,\\s){2,}", ", ")
                         .replaceAll("\\s{2,}", " ")
                         .trim();
@@ -90,7 +92,7 @@ public class Palindrome {
         var result = str.substring(0, 1);
 
         for (int i = 0; i < str.length(); i++) {
-            for (int j = str.length() - 1; j >= i + result.length() + 1; j--) {
+            for (int j = str.length(); j >= i + result.length() + 1; j--) {
                 var currentString = str.substring(i, j);
                 if (currentString.length() > result.length() && isPalindrome(currentString)) {
                     result = currentString;

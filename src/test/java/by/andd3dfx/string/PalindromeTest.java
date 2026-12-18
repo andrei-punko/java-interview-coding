@@ -33,6 +33,7 @@ public class PalindromeTest {
     public void testRemovePalindromes() {
         assertThat(removePalindromes("assa Rome Anna all liquid small mom")).isEqualTo("Rome all liquid small");
         assertThat(removePalindromes("assa Rome, Anna, all liquid small mom")).isEqualTo("Rome, all liquid small");
+        assertThat(removePalindromes("a cat")).isEqualTo("cat");
     }
 
     @Test
@@ -50,6 +51,10 @@ public class PalindromeTest {
         assertThat(removeNthPalindrome("All assa Rome, Anna, small mom", 5))
             .as("String should should not be changed")
             .isEqualTo("All assa Rome, Anna, small mom");
+
+        assertThat(removeNthPalindrome("Anna Julia Anna", 2))
+            .as("Only the second occurrence should be removed")
+            .isEqualTo("Anna Julia");
     }
 
     @Test
@@ -58,6 +63,8 @@ public class PalindromeTest {
         assertThat(longestPalindromeSubstring("Geeks")).isEqualTo("ee");
         assertThat(longestPalindromeSubstring("Composition")).isEqualTo("iti");
         assertThat(longestPalindromeSubstring("abbaerrtrre1ll1")).isEqualTo("errtrre");
+        assertThat(longestPalindromeSubstring("xaba")).isEqualTo("aba");
+        assertThat(longestPalindromeSubstring("aaa")).isEqualTo("aaa");
     }
 
     @Test
