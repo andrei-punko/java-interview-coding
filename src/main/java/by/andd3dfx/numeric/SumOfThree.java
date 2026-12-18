@@ -32,19 +32,30 @@ public class SumOfThree {
     }
 
     public static SearchResult find_N2logN(int[] a, int[] b, int[] c, int N) {
+        var sortedC = c.clone();
+        Arrays.sort(sortedC);
         for (int i = 0; i < a.length; i++) {
             for (int j = 0; j < b.length; j++) {
-                int k = Arrays.binarySearch(c, N - a[i] - b[j]);
+                int k = Arrays.binarySearch(sortedC, N - a[i] - b[j]);
                 if (k >= 0) {
                     return SearchResult.builder()
                         .exists(true)
-                        .indexes(new int[]{i, j, k})
+                        .indexes(new int[]{i, j, findIndex(c, sortedC[k])})
                         .build();
                 }
 
             }
         }
         return SearchResult.builder().build();
+    }
+
+    private static int findIndex(int[] array, int value) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == value) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     @Getter

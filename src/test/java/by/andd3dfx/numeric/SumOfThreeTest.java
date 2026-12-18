@@ -61,4 +61,12 @@ public class SumOfThreeTest {
         assertFalse(result.isExists());
         assertThat(result.getIndexes()).isNull();
     }
+
+    @Test
+    public void find_N2logNWithUnsortedC() {
+        var result = SumOfThree.find_N2logN(new int[]{0}, new int[]{0}, new int[]{3, 1, 2}, 3);
+
+        assertTrue(result.isExists());
+        assertThat(result.getIndexes()).isEqualTo(new int[]{0, 0, 0});
+    }
 }
