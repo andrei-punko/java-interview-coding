@@ -4,6 +4,9 @@ import by.andd3dfx.multithreading.queue.CustomBlockingQueue;
 import by.andd3dfx.multithreading.queue.SynchronizedBlocksBasedBlockingQueue;
 import lombok.SneakyThrows;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * <pre>
  * Write custom implementation of ThreadPoolExecutor that support next 2 methods: submit(Runnable) and shutdown().
@@ -20,7 +23,8 @@ import lombok.SneakyThrows;
 public class CustomThreadPoolExecutor {
 
     private static final int QUEUE_SIZE = 100;
-    private CustomBlockingQueue<Runnable> queue;
+    private final CustomBlockingQueue<Runnable> queue;
+    private final List<Thread> threads = new ArrayList<>();
     private volatile boolean isStopped = false;
 
     public CustomThreadPoolExecutor(int threadsCount) {
@@ -29,12 +33,13 @@ public class CustomThreadPoolExecutor {
         for (int i = 0; i < threadsCount; i++) {
             TaskExecutor taskExecutor = new TaskExecutor(queue);
             Thread thread = new Thread(taskExecutor, "Thread-" + i);
+            threads.add(thread);
             thread.start();
         }
     }
 
     @SneakyThrows
-    public boolean submit(Runnable task) {
+    public synchronized boolean submit(Runnable task) {
         if (isStopped) {
             System.out.println("Task rejected because of shutdown state");
             return false;
@@ -45,9 +50,10 @@ public class CustomThreadPoolExecutor {
     }
 
     /**
-     * In shutdown state Thread Pool stops accepting new tasks
+     * In shutdown state Thread Pool stops accepting new tasks and stops worker threads
      */
-    public void shutdown() {
+    public synchronized void shutdown() {
         isStopped = true;
+        threads.forEach(Thread::interrupt);
     }
 }

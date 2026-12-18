@@ -1,5 +1,7 @@
 package by.andd3dfx.multithreading;
 
+import lombok.SneakyThrows;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -21,12 +23,13 @@ public class GenerateNumbers {
     public static class RandomGeneratorTask implements Runnable {
         @Override
         public void run() {
-            for (int i = 0; i < 5; i++) {     //Should be 250_000 here
+            for (int i = 0; i < 250_000; i++) {
                 System.out.println(ThreadLocalRandom.current().nextFloat());
             }
         }
     }
 
+    @SneakyThrows
     public void generate() {
         List<Future<?>> futures = new ArrayList<>();
         int processorsCount = Runtime.getRuntime().availableProcessors();
@@ -36,14 +39,13 @@ public class GenerateNumbers {
             futures.add(pool.submit(randomGenerator));
         }
 
-        while (!areTasksFinished(futures)) ;
-        System.out.println("Bunch of numbers generated!");
-    }
-
-    private boolean areTasksFinished(List<Future<?>> futures) {
-        for (Future<?> future : futures) {
-            if (!future.isDone()) return false;
+        try {
+            for (Future<?> future : futures) {
+                future.get();
+            }
+        } finally {
+            pool.shutdown();
         }
-        return true;
+        System.out.println("Bunch of numbers generated!");
     }
 }

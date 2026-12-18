@@ -2,7 +2,6 @@ package by.andd3dfx.multithreading.executor;
 
 import by.andd3dfx.multithreading.queue.CustomBlockingQueue;
 import lombok.AllArgsConstructor;
-import lombok.SneakyThrows;
 
 /**
  * Dequeue the task from the queue and executes it.
@@ -12,15 +11,23 @@ public class TaskExecutor implements Runnable {
 
     private CustomBlockingQueue<Runnable> queue;
 
-    @SneakyThrows
     @Override
     public void run() {
-        while (true) {
-            Runnable task = queue.dequeue();
+        while (!Thread.currentThread().isInterrupted()) {
+            Runnable task;
+            try {
+                task = queue.dequeue();
+            } catch (InterruptedException e) {
+                return;
+            }
 
             String threadName = Thread.currentThread().getName();
             System.out.println("Task started by " + threadName);
-            task.run();
+            try {
+                task.run();
+            } catch (RuntimeException e) {
+                System.out.println("Task failed by " + threadName);
+            }
             System.out.println("Task finished by " + threadName);
         }
     }

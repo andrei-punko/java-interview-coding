@@ -17,10 +17,17 @@ public class FutureMain {
      */
     public Future<String> calculateViaSubmitToExecutor() {
         CompletableFuture<String> completableFuture = new CompletableFuture<>();
+        var executor = Executors.newCachedThreadPool();
 
-        Executors.newCachedThreadPool().submit(() -> {
-            Thread.sleep(500);
-            completableFuture.complete("Hello Async");
+        executor.submit(() -> {
+            try {
+                Thread.sleep(500);
+                completableFuture.complete("Hello Async");
+            } catch (InterruptedException e) {
+                completableFuture.completeExceptionally(e);
+            } finally {
+                executor.shutdown();
+            }
             return null;
         });
 
