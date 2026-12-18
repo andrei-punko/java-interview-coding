@@ -38,5 +38,5 @@ insert into Books(id, year, auth_id, name) values (10, 2016, 4, 'Тришкин 
 insert into Books(id, year, auth_id, name) values (11, 2016, 4, 'Лиса и виноград');
 insert into Books(id, year, auth_id, name) values (12, 2017, 4, 'Повар и кот');
 
-select a.id, a.name, count(b.id) from Authors a left join Books b on a.id=b.auth_id
-where b.year=2016 or b.year is null group by a.id having count(a.id) <=3 order by a.name;
+select a.id, a.name, count(b.id) from Authors a left join Books b on a.id=b.auth_id and b.year=2016
+group by a.id having count(b.id) <=3 order by a.name;

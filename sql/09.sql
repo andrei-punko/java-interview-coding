@@ -25,4 +25,4 @@ insert into Orders values (4, 6, '2016-09-21 11:00');
 insert into Orders values (5, 7, '2016-01-13 13:01');
 
 -- Show sum & average `amt` for Orders which `ts` belongs to definite range:
-select sum(amt), avg(amt) from Orders where ts between '2016-01-01' and '2016-12-31';
+select sum(amt), avg(amt) from Orders where ts >= '2016-01-01' and ts < '2017-01-01';

@@ -20,7 +20,7 @@ insert into users values (5, 55, 'F');
 select * from users;
 
 -- Используем union:
-select count(u.id) from users u where u.age>20 union select count(u.id) from users u where u.gender='M';
+select count(u.id) from users u where u.age>20 union all select count(u.id) from users u where u.gender='M';
 
 -- в Postgres можно и так:
 select count(id) filter (where age > 20) as age_res, count(id) filter (where gender='M') as gender_res from users;

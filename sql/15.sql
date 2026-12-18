@@ -40,4 +40,4 @@ select c.FIRST_NAME from CUSTOMER c group by c.FIRST_NAME having count(c.FIRST_N
 select distinct c.ID from CUSTOMER c inner join PHONE p on c.ID = p.ID_CUSTOMER order by c.id;
 
 -- вывести ID пользователей без телефона
-select c.ID from CUSTOMER c where c.ID not in (select ID_CUSTOMER from PHONE);
+select c.ID from CUSTOMER c where not exists (select 1 from PHONE p where p.ID_CUSTOMER = c.ID);

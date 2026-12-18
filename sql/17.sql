@@ -41,4 +41,4 @@ insert into Employees(employee_id, name, manager_id, salary) values (5, 'Дми�
 select * from Employees;
 
 -- Нужно найти работников, у которых заполнен manager_id значением, которого уже нет в таблице в колонке employee_id
-select e.employee_id from Employees m right join Employees e on m.employee_id=e.manager_id where e.salary < 30000 and m.employee_id is null order by e.employee_id;
+select e.employee_id, e.salary from Employees m right join Employees e on m.employee_id=e.manager_id where e.salary < 30000 and e.manager_id is not null and m.employee_id is null order by e.employee_id;
