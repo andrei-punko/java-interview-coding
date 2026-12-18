@@ -30,7 +30,7 @@ public class AmountOfPossibleSubstringsWithoutRepeatingChars {
         while (right < chars.length) {
             var currCharacter = chars[right];
             if (positions.containsKey(currCharacter)) {
-                left = positions.get(currCharacter) + 1;
+                left = Math.max(left, positions.get(currCharacter) + 1);
             }
             result += (right - left) + 1;
             positions.put(currCharacter, right);

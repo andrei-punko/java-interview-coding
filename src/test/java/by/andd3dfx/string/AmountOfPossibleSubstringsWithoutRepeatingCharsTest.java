@@ -14,5 +14,6 @@ public class AmountOfPossibleSubstringsWithoutRepeatingCharsTest {
         assertThat(determine("abc")).isEqualTo(6);
         assertThat(determine("aba")).isEqualTo(5);
         assertThat(determine("abcdb")).isEqualTo(13);
+        assertThat(determine("abba")).isEqualTo(6);
     }
 }
