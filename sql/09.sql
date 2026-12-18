@@ -9,8 +9,8 @@
 -- MIN (минимальное значение)
 -- COUNT (количество значений)
 -- AVG (среднее значение, обычно среднее арифметическое)
--- MODE (мода)
--- MEDIAN (медиана)
+-- MODE (мода) — в PostgreSQL: mode() WITHIN GROUP (ORDER BY column)
+-- MEDIAN (медиана) — в PostgreSQL 15 нет встроенной агрегатной median(); нужен percentile_cont(0.5) WITHIN GROUP (ORDER BY column)
 
 create table Orders (
   id int primary key,

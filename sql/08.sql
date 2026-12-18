@@ -24,7 +24,7 @@ select
 	LAG(name,1) OVER(ORDER BY name) as prev,
 	name,
 	LEAD(name,1) OVER(ORDER BY name) as next
-	FROM people ORDER BY name
+	FROM people ORDER BY name;
 
 -- List of windows functions: SUM(),COUNT(),AVG(),ROW_NUMBER(),RANK(),DENSE_RANK(),NTILE(),LAG(),LEAD()
 
@@ -35,5 +35,5 @@ select
 	name,
 	lead(name,1) over name_window as next
 	from people
-	WINDOW name_window AS (PARTITION BY country ORDER BY name)
+	WINDOW name_window AS (ORDER BY name)
 	ORDER BY name;
