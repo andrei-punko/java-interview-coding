@@ -34,7 +34,8 @@ public class CountStreamers {
             events.add(new EventItem(time[1], STOP));
         }
 
-        events.sort(Comparator.comparingInt(EventItem::getTime));
+        events.sort(Comparator.comparingInt(EventItem::getTime)
+            .thenComparing(EventItem::getEventType, Comparator.reverseOrder()));
 
         var current = 0;
         var max = 0;

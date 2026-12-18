@@ -41,4 +41,13 @@ public class CountStreamersTest {
 
         assertThat(count(times)).isEqualTo(4);
     }
+
+    @Test
+    public void countWithTouchingIntervals() {
+        int[][] times1 = {{10, 30}, {30, 50}};
+        int[][] times2 = {{30, 50}, {10, 30}};
+
+        assertThat(count(times1)).isEqualTo(1);
+        assertThat(count(times2)).isEqualTo(1);
+    }
 }
