@@ -39,6 +39,14 @@ public class DeleteNthElementFromLinkedListEnd {
             counter--;
         }
 
+        if (fastPointer == null) {
+            if (head.next != null) {
+                head.value = head.next.value;
+                head.next = head.next.next;
+            }
+            return;
+        }
+
         var slowPointer = head;
         while (fastPointer.next != null) {
             fastPointer = fastPointer.next;

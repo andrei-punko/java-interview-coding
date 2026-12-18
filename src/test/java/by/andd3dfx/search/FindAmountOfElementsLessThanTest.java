@@ -39,6 +39,8 @@ public class FindAmountOfElementsLessThanTest {
         assertThat(usingBinarySearch(new int[]{1, 2, 3, 3}, 4))
             .as("When all items are less than target item")
             .isEqualTo(4);
+        assertThat(usingBinarySearch(new int[]{}, 4)).isEqualTo(0);
+        assertThat(usingBinarySearch(new int[]{4, 4}, 4)).isEqualTo(0);
     }
 
     @Test
@@ -55,5 +57,8 @@ public class FindAmountOfElementsLessThanTest {
         assertThat(usingInterpolationSearch(new int[]{1, 2, 3, 3}, 4))
             .as("When all items are less than target item")
             .isEqualTo(4);
+        assertThat(usingInterpolationSearch(new int[]{5}, 4)).isEqualTo(0);
+        assertThat(usingInterpolationSearch(new int[]{1, 2}, 4)).isEqualTo(2);
+        assertThat(usingInterpolationSearch(new int[]{1, 4, 4, 5}, 4)).isEqualTo(1);
     }
 }

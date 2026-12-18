@@ -151,7 +151,9 @@ public class SecretEntrance {
 
             if (current == 0) {
                 part1Result++;
-                part2Result++;
+                if (!wasZero) {
+                    part2Result++;
+                }
             }
         }
 

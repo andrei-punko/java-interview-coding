@@ -194,6 +194,36 @@ public class CustomArrayListTest {
     }
 
     @Test
+    public void removeAllRemovesAllOccurrences() {
+        List<String> list = new CustomArrayList<>();
+        list.add("a");
+        list.add("b");
+        list.add("a");
+        list.add("c");
+
+        assertTrue(list.removeAll(List.of("a")));
+        assertThat(list).containsExactly("b", "c");
+    }
+
+    @Test
+    public void auditEdgeCases() {
+        List<Integer> full = new CustomArrayList<>(2);
+        full.add(1);
+        full.add(2);
+        assertThat(full.remove(0)).isEqualTo(1);
+        assertThat(full).containsExactly(2);
+
+        List<Integer> list = new CustomArrayList<>();
+        list.add(10);
+        var iterator = list.listIterator();
+        assertThat(iterator.nextIndex()).isEqualTo(0);
+        iterator.next();
+        iterator.set(20);
+        assertThat(list).containsExactly(20);
+        assertThat(iterator.nextIndex()).isEqualTo(1);
+    }
+
+    @Test
     public void removeByIndexWhenOutOfRange() {
         List<Integer> list = new CustomArrayList<>();
         list.add(3);

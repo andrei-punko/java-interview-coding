@@ -14,6 +14,8 @@ public class SecretEntranceTest {
                 .isEqualTo(new SecretEntrance.Result(2, 9));
             softAssertions.assertThat(SecretEntrance.determinePassword("/game/test-secret-entrance-3.txt"))
                 .isEqualTo(new SecretEntrance.Result(0, 4));
+            softAssertions.assertThat(SecretEntrance.determinePassword("/game/test-secret-entrance-4.txt"))
+                .isEqualTo(new SecretEntrance.Result(2, 2));
         });
     }
 }

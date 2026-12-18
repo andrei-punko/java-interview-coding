@@ -27,4 +27,9 @@ public class ArrayOfAgesTest {
         System.out.println(result);
         assertThat(result).isEqualTo(expectedResult);
     }
+
+    @Test
+    public void processForAge130() {
+        assertThat(ArrayOfAges.process(new int[]{130})).containsEntry(130, 1L);
+    }
 }

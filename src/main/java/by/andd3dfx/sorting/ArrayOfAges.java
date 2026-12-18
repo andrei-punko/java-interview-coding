@@ -18,7 +18,7 @@ public class ArrayOfAges {
      * In result, we got O(1) consumption of additional memory.
      */
     public static Map<Integer, Long> process(int[] ages) {
-        long[] buckets = new long[130];
+        long[] buckets = new long[131];
         for (var age : ages) {
             buckets[age]++;
         }

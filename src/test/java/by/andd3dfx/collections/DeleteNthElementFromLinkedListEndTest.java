@@ -35,6 +35,16 @@ public class DeleteNthElementFromLinkedListEndTest {
     }
 
     @Test
+    public void applyWhenRemovingHead() {
+        Node head = buildLinkedList();
+
+        DeleteNthElementFromLinkedListEnd.apply(head, 4);
+
+        assertThat(head.getValue()).isEqualTo(11);
+        assertThat(head.getNext().getValue()).isEqualTo(12);
+    }
+
+    @Test
     public void applyWhenNIsNegative() {
         Node head = buildLinkedList();
 

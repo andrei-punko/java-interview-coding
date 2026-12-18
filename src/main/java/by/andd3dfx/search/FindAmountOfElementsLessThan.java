@@ -22,10 +22,14 @@ public class FindAmountOfElementsLessThan {
     }
 
     public static int usingBinarySearch(int[] items, int lessThan) {
+        if (items.length == 0) {
+            return 0;
+        }
+
         int left = 0;
         int right = items.length - 1;
 
-        if (lessThan < items[left]) {
+        if (lessThan <= items[left]) {
             return 0;
         }
         if (items[right] < lessThan) {
@@ -49,12 +53,9 @@ public class FindAmountOfElementsLessThan {
         int left = 0;
         int right = items.length - 1;
 
-        while (right - left > 1) {
+        while (left <= right) {
             int mid = determineMid(items, lessThan, left, right);
 
-            if (items[mid] == lessThan) {
-                return mid;
-            }
             if (items[mid] < lessThan) {
                 left = mid + 1;
             } else {

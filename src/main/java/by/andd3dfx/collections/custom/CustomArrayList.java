@@ -96,7 +96,7 @@ public class CustomArrayList<T> implements List<T> {
         }
 
         var result = array[index];
-        System.arraycopy(array, index + 1, array, index, size - index);
+        System.arraycopy(array, index + 1, array, index, size - index - 1);
         size--;
 
         if (size < array.length / 2 && array.length > DEFAULT_INITIAL_SIZE) {
@@ -251,7 +251,7 @@ public class CustomArrayList<T> implements List<T> {
     public boolean removeAll(Collection<?> c) {
         var result = false;
         for (var item : c) {
-            if (remove(item)) {
+            while (remove(item)) {
                 result = true;
             }
         }
@@ -341,6 +341,7 @@ public class CustomArrayList<T> implements List<T> {
         private final E[] array;
         private final int size;
         private int curr;
+        private int lastReturned = -1;
 
         public CustomListIterator(CustomArrayList<E> list) {
             this(list, 0);
@@ -362,6 +363,7 @@ public class CustomArrayList<T> implements List<T> {
             if (curr == size) {
                 throw new NoSuchElementException();
             }
+            lastReturned = curr;
             return array[curr++];
         }
 
@@ -375,12 +377,13 @@ public class CustomArrayList<T> implements List<T> {
             if (curr == 0) {
                 throw new NoSuchElementException();
             }
-            return array[--curr];
+            lastReturned = --curr;
+            return array[curr];
         }
 
         @Override
         public int nextIndex() {
-            return curr + 1;
+            return curr;
         }
 
         @Override
@@ -395,7 +398,10 @@ public class CustomArrayList<T> implements List<T> {
 
         @Override
         public void set(E e) {
-            array[curr] = e;
+            if (lastReturned == -1) {
+                throw new IllegalStateException();
+            }
+            array[lastReturned] = e;
         }
 
         @Override
