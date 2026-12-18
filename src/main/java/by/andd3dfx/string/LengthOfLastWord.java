@@ -60,12 +60,10 @@ public class LengthOfLastWord {
         return right - left;
     }
 
-    private final static Pattern PATTERN = Pattern.compile("\\w+(?=\\s*$)");
+    private final static Pattern PATTERN = Pattern.compile("\\S+(?=\\s*$)");
 
     public int determineUsingRegex(String s) {
         var matcher = PATTERN.matcher(s);
-        matcher.find();
-
-        return matcher.end() - matcher.start();
+        return matcher.find() ? matcher.end() - matcher.start() : 0;
     }
 }

@@ -39,5 +39,7 @@ public class LengthOfLastWordTest {
         assertThat(lengthOfLastWord.determineUsingRegex("Hello World")).isEqualTo(5);
         assertThat(lengthOfLastWord.determineUsingRegex("   fly me   to   the moon  ")).isEqualTo(4);
         assertThat(lengthOfLastWord.determineUsingRegex("luffy is still joyboy")).isEqualTo(6);
+        assertThat(lengthOfLastWord.determineUsingRegex("hi!")).isEqualTo(3);
+        assertThat(lengthOfLastWord.determineUsingRegex("")).isEqualTo(0);
     }
 }
