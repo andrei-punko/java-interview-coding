@@ -3,7 +3,9 @@ package by.andd3dfx.sorting;
 import lombok.Data;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Решить задачу о нахождении цикла в графе.
@@ -28,18 +30,20 @@ public class TopologicalSorting {
     public List<String> sort(List<String> tasks, List<Dependency> dependencies) {
         List<String> result = new ArrayList<>();
         tasks = new ArrayList<>(tasks);
+        Map<String, List<String>> prerequisites = new HashMap<>();
+        for (var dep : dependencies) {
+            prerequisites.computeIfAbsent(dep.task, key -> new ArrayList<>()).addAll(dep.prerequisites);
+        }
 
         while (!tasks.isEmpty()) {
-            var taskWithoutPrerequisites = findTaskWithoutPrerequisites(tasks, dependencies);
+            var taskWithoutPrerequisites = findTaskWithoutPrerequisites(tasks, prerequisites);
             if (taskWithoutPrerequisites == null) {
                 return null;
             }
 
             result.add(taskWithoutPrerequisites);
             tasks.remove(taskWithoutPrerequisites);
-            for (var dep : dependencies) {
-                dep.prerequisites.remove(taskWithoutPrerequisites);
-            }
+            prerequisites.values().forEach(list -> list.remove(taskWithoutPrerequisites));
         }
         return result;
     }
@@ -51,21 +55,13 @@ public class TopologicalSorting {
         return sort(tasks, dependencies) == null;
     }
 
-    private String findTaskWithoutPrerequisites(List<String> tasks, List<Dependency> dependencies) {
+    private String findTaskWithoutPrerequisites(List<String> tasks, Map<String, List<String>> prerequisites) {
         for (var task : tasks) {
-            if (isTaskWithoutPrerequisites(task, dependencies)) {
+            var taskPrerequisites = prerequisites.get(task);
+            if (taskPrerequisites == null || taskPrerequisites.isEmpty()) {
                 return task;
             }
         }
         return null;
-    }
-
-    private boolean isTaskWithoutPrerequisites(String task, List<Dependency> dependencies) {
-        for (var dep : dependencies) {
-            if (dep.task.equals(task)) {
-                return dep.prerequisites == null || dep.prerequisites.isEmpty();
-            }
-        }
-        return true;
     }
 }

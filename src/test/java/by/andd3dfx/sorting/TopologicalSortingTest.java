@@ -113,4 +113,16 @@ public class TopologicalSortingTest {
         ));
         assertFalse(topologicalSorting.isCyclePresent(tasks, dependencies));
     }
+
+    @Test
+    public void sortCombinesDependenciesAndDoesNotMutateThem() {
+        var tasks = List.of("a", "b", "c");
+        var dependencies = List.of(
+            new Dependency("c", List.of("a")),
+            new Dependency("c", List.of("b"))
+        );
+
+        assertThat(topologicalSorting.sort(tasks, dependencies)).containsExactly("a", "b", "c");
+        assertThat(topologicalSorting.sort(tasks, dependencies)).containsExactly("a", "b", "c");
+    }
 }
