@@ -29,7 +29,7 @@ public class CompositeIterator<T> implements Iterator<T> {
     @Override
     public boolean hasNext() {
         if (currentIterator == a && !currentIterator.hasNext()) {
-            currentIterator = b;
+            return b.hasNext();
         }
         return currentIterator.hasNext();
     }
@@ -44,9 +44,6 @@ public class CompositeIterator<T> implements Iterator<T> {
 
     @Override
     public void remove() {
-        if (currentIterator == a && !currentIterator.hasNext()) {
-            currentIterator = b;
-        }
         currentIterator.remove();
     }
 }

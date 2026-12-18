@@ -71,4 +71,35 @@ public class CompositeIteratorTest {
         assertThat(result).isEqualTo(List.of("house", "sheep", "dog", "car"));
         assertThat(compositeIterator.hasNext()).isEqualTo(true);
     }
+
+    @Test
+    public void removeLastElementOfFirstIterator() {
+        List<String> list1 = new ArrayList<>(List.of("a1", "a2"));
+        List<String> list2 = new ArrayList<>(List.of("b1", "b2"));
+        var compositeIterator = new CompositeIterator<>(list1.iterator(), list2.iterator());
+
+        compositeIterator.next();
+        compositeIterator.next();
+        compositeIterator.remove();
+
+        assertThat(list1).containsExactly("a1");
+        assertThat(list2).containsExactly("b1", "b2");
+        assertThat(compositeIterator.next()).isEqualTo("b1");
+    }
+
+    @Test
+    public void removeLastElementOfFirstIteratorAfterHasNext() {
+        List<String> list1 = new ArrayList<>(List.of("a1", "a2"));
+        List<String> list2 = new ArrayList<>(List.of("b1", "b2"));
+        var compositeIterator = new CompositeIterator<>(list1.iterator(), list2.iterator());
+
+        compositeIterator.next();
+        compositeIterator.next();
+        assertThat(compositeIterator.hasNext()).isTrue();
+        compositeIterator.remove();
+
+        assertThat(list1).containsExactly("a1");
+        assertThat(list2).containsExactly("b1", "b2");
+        assertThat(compositeIterator.next()).isEqualTo("b1");
+    }
 }
