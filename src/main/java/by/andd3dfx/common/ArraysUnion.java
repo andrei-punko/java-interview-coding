@@ -35,9 +35,9 @@ public class ArraysUnion {
 
         // Add the remaining part of one of the arrays
         Arrays.stream(Arrays.copyOfRange(a, aIndex, a.length))
-            .forEach(result::add);
+            .forEach(item -> addIfNotAddedYet(result, item));
         Arrays.stream(Arrays.copyOfRange(b, bIndex, b.length))
-            .forEach(result::add);
+            .forEach(item -> addIfNotAddedYet(result, item));
 
         return result.stream()
             .mapToInt(value -> value)
@@ -50,6 +50,12 @@ public class ArraysUnion {
             lastAdded = itemToAdd;
         }
         return lastAdded;
+    }
+
+    private static void addIfNotAddedYet(List<Integer> array, int itemToAdd) {
+        if (array.isEmpty() || array.getLast() != itemToAdd) {
+            array.add(itemToAdd);
+        }
     }
 
     public static int[] uniteUsingSet(int[] a, int[] b) {

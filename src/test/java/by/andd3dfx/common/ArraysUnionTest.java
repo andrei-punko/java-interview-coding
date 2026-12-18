@@ -23,6 +23,12 @@ public class ArraysUnionTest {
     }
 
     @Test
+    public void unite_forBoundaryOverlap() {
+        assertThat(unite(new int[]{1, 2}, new int[]{2, 3}))
+            .isEqualTo(new int[]{1, 2, 3});
+    }
+
+    @Test
     public void uniteUsingSet_forOverlappingArrays() {
         assertThat(uniteUsingSet(new int[]{1, 2, 2, 5, 7, 9}, new int[]{2, 3, 4, 4, 6}))
             .isEqualTo(new int[]{1, 2, 3, 4, 5, 6, 7, 9});
