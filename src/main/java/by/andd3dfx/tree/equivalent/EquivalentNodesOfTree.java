@@ -85,6 +85,7 @@ public class EquivalentNodesOfTree {
     }
 
     private int fillSubTreeSize(Node node) {
+        node.subtreeSize = 0;
         if (node.left != null) {
             node.subtreeSize += 1 + fillSubTreeSize(node.left);
         }

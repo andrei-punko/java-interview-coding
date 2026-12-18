@@ -177,4 +177,16 @@ public class EquivalentNodesOfTreeTest {
         assertThat(result.size()).as("Two nodes expected").isEqualTo(2);
         assertThat(result).containsExactlyInAnyOrder(root.right.right, root.right.right.right);
     }
+
+    @Test
+    public void repeatedFindDoesNotAccumulateSubtreeSize() {
+        Node root = new Node('A');
+        root.left = new Node('B');
+        root.right = new Node('C');
+
+        equivalentNodesOfTree.findEquivalentNodes(root);
+        equivalentNodesOfTree.findEquivalentNodes(root);
+
+        assertThat(root.subtreeSize).isEqualTo(2);
+    }
 }
