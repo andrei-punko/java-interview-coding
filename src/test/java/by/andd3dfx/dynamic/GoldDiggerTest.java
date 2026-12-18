@@ -37,4 +37,20 @@ public class GoldDiggerTest {
         };
         assertThat(goldDigger.solve(goldMatrix)).isEqualTo(37);
     }
+
+    @Test
+    public void solveForDifferentMatricesOnSameInstance() {
+        var firstMatrix = new int[][]{
+            {0},
+            {5, 8},
+            {9, 8, 2},
+        };
+        var secondMatrix = new int[][]{
+            {1},
+            {2, 3},
+        };
+
+        assertThat(goldDigger.solve(firstMatrix)).isEqualTo(16);
+        assertThat(goldDigger.solve(secondMatrix)).isEqualTo(4);
+    }
 }

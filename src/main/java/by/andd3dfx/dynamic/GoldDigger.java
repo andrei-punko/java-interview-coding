@@ -29,13 +29,11 @@ import java.util.Map;
  */
 public class GoldDigger {
 
-    private final Map<Cell, Integer> cache = new HashMap<>();
-
     public int solve(int[][] goldMatrix) {
-        return maxGold(0, 0, goldMatrix);
+        return maxGold(0, 0, goldMatrix, new HashMap<>());
     }
 
-    private int maxGold(int i, int j, int[][] m) {
+    private int maxGold(int i, int j, int[][] m, Map<Cell, Integer> cache) {
         if (i == m.length - 1) {
             return m[i][j];
         }
@@ -46,8 +44,8 @@ public class GoldDigger {
         }
 
         var result = m[i][j] + Math.max(
-            maxGold(i + 1, j, m),
-            maxGold(i + 1, j + 1, m)
+            maxGold(i + 1, j, m, cache),
+            maxGold(i + 1, j + 1, m, cache)
         );
         cache.put(cell, result);
         return result;
