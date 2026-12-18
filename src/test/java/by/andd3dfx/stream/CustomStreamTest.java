@@ -214,6 +214,28 @@ public class CustomStreamTest {
     }
 
     @Test
+    public void repeatedTerminalOperationsAndImmutableSource() {
+        var source = List.of(3, 1, 2);
+        var stream = new CustomStream<>(source).sorted(Comparator.naturalOrder());
+
+        assertThat(stream.collectToList()).containsExactly(1, 2, 3);
+        assertThat(stream.collectToList()).containsExactly(1, 2, 3);
+        assertThat(source).containsExactly(3, 1, 2);
+    }
+
+    @Test
+    public void collectToListDoesNotReturnViewOrInternalList() {
+        var source = new ArrayList<>(List.of(1, 2, 3));
+        var stream = new CustomStream<>(source).skip(1);
+        var result = stream.collectToList();
+        result.add(4);
+
+        assertThat(source).containsExactly(1, 2, 3);
+        assertThat(stream.collectToList()).containsExactly(2, 3);
+        assertThat(new CustomStream<>(source).skip(-1).collectToList()).containsExactly(1, 2, 3);
+    }
+
+    @Test
     public void testToList() {
         List<Item> list = buildList();
 

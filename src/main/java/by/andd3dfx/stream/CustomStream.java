@@ -75,7 +75,8 @@ public class CustomStream<T> {
 
     public CustomStream<T> limit(int n) {
         actions.add(stream -> {
-            list = list.subList(0, Math.min(n, list.size()));
+            int size = Math.min(Math.max(n, 0), list.size());
+            list = new ArrayList<>(list.subList(0, size));
         });
         return this;
     }
@@ -92,14 +93,15 @@ public class CustomStream<T> {
                 }
                 i++;
             }
-            list = list.subList(0, i);
+            list = new ArrayList<>(list.subList(0, i));
         });
         return this;
     }
 
     public CustomStream<T> skip(int n) {
         actions.add(stream -> {
-            list = list.subList(Math.min(n, list.size()), list.size());
+            int from = Math.min(Math.max(n, 0), list.size());
+            list = new ArrayList<>(list.subList(from, list.size()));
         });
         return this;
     }
@@ -116,7 +118,7 @@ public class CustomStream<T> {
                 }
                 i++;
             }
-            list = list.subList(i, list.size());
+            list = new ArrayList<>(list.subList(i, list.size()));
         });
         return this;
     }
@@ -140,7 +142,9 @@ public class CustomStream<T> {
 
     public CustomStream<T> sorted(Comparator<? super T> comparator) {
         actions.add(stream -> {
-            list.sort(comparator);
+            var result = new ArrayList<>(list);
+            result.sort(comparator);
+            list = result;
         });
         return this;
     }
@@ -152,39 +156,36 @@ public class CustomStream<T> {
         return item1.equals(item2);
     }
 
-    public List<T> collectToList() {
-        for (var action : actions) {
-            action.apply(this);
+    private List<T> evaluate() {
+        var original = list;
+        try {
+            for (var action : actions) {
+                action.apply(this);
+            }
+            return list;
+        } finally {
+            list = original;
         }
-        return list;
+    }
+
+    public List<T> collectToList() {
+        return new ArrayList<>(evaluate());
     }
 
     public int count() {
-        for (var action : actions) {
-            action.apply(this);
-        }
-        return list.size();
+        return evaluate().size();
     }
 
     public Object[] toArray() {
-        for (var action : actions) {
-            action.apply(this);
-        }
-        return list.toArray();
+        return evaluate().toArray();
     }
 
     public List<T> toList() {
-        for (var action : actions) {
-            action.apply(this);
-        }
-        return Collections.unmodifiableList(list);
+        return Collections.unmodifiableList(new ArrayList<>(evaluate()));
     }
 
     public void forEach(Function<T, Object> function) {
-        for (var action : actions) {
-            action.apply(this);
-        }
-        for (var item : list) {
+        for (var item : evaluate()) {
             function.apply(item);
         }
     }
