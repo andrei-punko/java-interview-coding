@@ -36,6 +36,7 @@ public class CustomStream<T> {
         return new CustomStream<>(List.of(value));
     }
 
+    @SafeVarargs
     public static <T> CustomStream<T> of(T... values) {
         return new CustomStream<>(List.of(values));
     }
@@ -60,6 +61,7 @@ public class CustomStream<T> {
         return this;
     }
 
+    @SuppressWarnings("unchecked")
     public CustomStream<T> map(Converter<T, Object> converter) {
         actions.add(stream -> {
             List result = new ArrayList<>();

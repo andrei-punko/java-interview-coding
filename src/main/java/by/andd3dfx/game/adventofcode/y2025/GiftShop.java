@@ -1,7 +1,7 @@
 package by.andd3dfx.game.adventofcode.y2025;
 
 import lombok.SneakyThrows;
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.apache.commons.lang3.math.NumberUtils;
 
 import java.io.BufferedReader;
@@ -96,7 +96,7 @@ public class GiftShop {
         if (len % 2 == 1) {
             return false;
         }
-        return StringUtils.equals(str.substring(0, len / 2), str.substring(len / 2));
+        return Strings.CS.equals(str.substring(0, len / 2), str.substring(len / 2));
     }
 
     static boolean isInvalid2(long id) {

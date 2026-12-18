@@ -1,4 +1,8 @@
 
+import org.gradle.api.tasks.testing.TestDescriptor
+import org.gradle.api.tasks.testing.TestListener
+import org.gradle.api.tasks.testing.TestResult
+
 plugins {
     id 'java-library'
     id 'jacoco'
@@ -47,14 +51,17 @@ tasks.withType(Test).configureEach {
                 // "standardOut",   // Uncomment to get all logs during tests execution
                 "standardError"
     }
-    afterSuite { desc, result ->
-        if (!desc.parent)
-            println("${result.resultType} " +
-                    "(${result.testCount} tests, " +
-                    "${result.successfulTestCount} successes, " +
-                    "${result.failedTestCount} failures, " +
-                    "${result.skippedTestCount} skipped)")
-    }
+    addTestListener(new TestListener() {
+        @Override
+        void afterSuite(TestDescriptor descriptor, TestResult result) {
+            if (descriptor.getParent() == null)
+                System.out.println("${result.resultType} " +
+                        "(${result.testCount} tests, " +
+                        "${result.successfulTestCount} successes, " +
+                        "${result.failedTestCount} failures, " +
+                        "${result.skippedTestCount} skipped)")
+        }
+    })
 
     finalizedBy jacocoTestReport    // report is always generated after tests run
     jacoco {

@@ -6,14 +6,14 @@ public class JavaBlockingQueueTest extends AbstractBlockingQueueTest {
 
     @Override
     protected CustomBlockingQueue<QueueItem> buildQueue(int size) {
-        return new JavaBlockingQueue(size);
+        return new JavaBlockingQueue<>(size);
     }
 
     public class JavaBlockingQueue<T> implements CustomBlockingQueue<T> {
-        private LinkedBlockingQueue queue;
+        private LinkedBlockingQueue<T> queue;
 
         public JavaBlockingQueue(int size) {
-            queue = new LinkedBlockingQueue(size);
+            queue = new LinkedBlockingQueue<>(size);
         }
 
         @Override
@@ -23,7 +23,7 @@ public class JavaBlockingQueueTest extends AbstractBlockingQueueTest {
 
         @Override
         public T dequeue() throws InterruptedException {
-            return (T) queue.take();
+            return queue.take();
         }
     }
 }

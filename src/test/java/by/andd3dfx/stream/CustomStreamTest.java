@@ -17,7 +17,7 @@ public class CustomStreamTest {
 
     @Test
     public void testEmpty() {
-        List result = CustomStream.empty()
+        var result = CustomStream.empty()
             .collectToList();
 
         assertThat(result).isEqualTo(List.of());
@@ -25,7 +25,7 @@ public class CustomStreamTest {
 
     @Test
     public void testOfForSingle() {
-        List result = CustomStream.of(new Item(56, 78))
+        var result = CustomStream.of(new Item(56, 78))
             .collectToList();
 
         assertThat(result).isEqualTo(
@@ -35,7 +35,7 @@ public class CustomStreamTest {
 
     @Test
     public void testOfForMultiple() {
-        List result = CustomStream.of(new Item(56, 78), new Item(57, 79))
+        var result = CustomStream.of(new Item(56, 78), new Item(57, 79))
             .collectToList();
 
         assertThat(result).isEqualTo(List.of(
@@ -65,7 +65,7 @@ public class CustomStreamTest {
     public void testFilter() {
         List<Item> list = buildList();
 
-        List result = new CustomStream<>(list)
+        var result = new CustomStream<>(list)
             .filter(item -> item.getY() > 10)
             .collectToList();
 
@@ -79,7 +79,7 @@ public class CustomStreamTest {
     public void testMap() {
         List<Item> list = buildList();
 
-        List result = new CustomStream<>(list)
+        var result = new CustomStream<>(list)
             .map(Item::getX)
             .collectToList();
 
@@ -90,7 +90,7 @@ public class CustomStreamTest {
     public void testFilterAndMap() {
         List<Item> list = buildList();
 
-        List result = new CustomStream<>(list)
+        var result = new CustomStream<>(list)
             .filter(item -> item.getY() > 10)
             .map(Item::getX)
             .collectToList();

@@ -35,6 +35,7 @@ public class FindSubstringBoyerMooreEnhanced extends FindSubstringBoyerMoore {
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     protected int determineShift(String text, int posInText, String pattern, int posInPattern, Counter counter, Map<String, Object> context) {
         var map = (Map<Character, List<Integer>>) context.get(SHIFTS);
 

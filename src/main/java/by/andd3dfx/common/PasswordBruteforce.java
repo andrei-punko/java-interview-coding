@@ -1,6 +1,6 @@
 package by.andd3dfx.common;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 
 import java.util.function.Function;
 
@@ -30,7 +30,7 @@ public class PasswordBruteforce {
             var password = encode(number);
             String hash = hashFunction.apply(password);
 
-            if (StringUtils.equals(hash, passwordHash) && !password.contains(ZERO_CHARACTER)) {
+            if (Strings.CS.equals(hash, passwordHash) && !password.contains(ZERO_CHARACTER)) {
                 return password;
             }
             number++;

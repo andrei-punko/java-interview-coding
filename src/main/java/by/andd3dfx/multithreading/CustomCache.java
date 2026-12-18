@@ -23,9 +23,9 @@ import java.util.concurrent.atomic.AtomicReference;
  */
 public class CustomCache {
 
-    private final List<AtomicReference> storage = new ArrayList<>() {{
+    private final List<AtomicReference<Object>> storage = new ArrayList<>() {{
         for (int i = 0; i < 1000; i++) {
-            add(new AtomicReference());
+            add(new AtomicReference<>());
         }
     }};
 

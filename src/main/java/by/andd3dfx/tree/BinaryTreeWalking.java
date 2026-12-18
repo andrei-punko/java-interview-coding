@@ -35,10 +35,10 @@ public class BinaryTreeWalking {
     public <T> List<Node<T>> breadthWalk(Node<T> root) {
         List<Node<T>> result = new ArrayList<>();
 
-        Queue<Node> children = new ArrayDeque<>();
+        Queue<Node<T>> children = new ArrayDeque<>();
         children.add(root);
         while (!children.isEmpty()) {
-            Node node = children.remove();
+            Node<T> node = children.remove();
 
             // process node
             result.add(node);

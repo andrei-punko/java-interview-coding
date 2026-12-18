@@ -42,6 +42,7 @@ public class RecursiveIterator<Object> implements Iterator<Object> {
         return result;
     }
 
+    @SuppressWarnings("unchecked")
     private Object determineNextElement() {
         if (nextElement != null) {
             var result = nextElement;

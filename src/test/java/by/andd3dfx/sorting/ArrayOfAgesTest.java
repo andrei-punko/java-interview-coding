@@ -12,7 +12,7 @@ public class ArrayOfAgesTest {
     @Test
     public void process() {
         int[] ages = new int[]{5, 7, 8, 57, 56, 42, 7, 90, 7, 5, 57};
-        Map<Integer, Long> expectedResult = new HashMap() {{
+        Map<Integer, Long> expectedResult = new HashMap<Integer, Long>() {{
             put(5, 2L);
             put(7, 3L);
             put(8, 1L);

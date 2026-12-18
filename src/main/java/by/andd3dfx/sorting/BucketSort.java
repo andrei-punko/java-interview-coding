@@ -7,6 +7,7 @@ public class BucketSort {
 
     private static final int BUCKETS_COUNT = 10;
 
+    @SuppressWarnings("unchecked")
     public static <T extends Comparable<T>> void apply(T[] items) {
         // Prepare empty buckets
         List<List<Comparable<T>>> buckets = new ArrayList<>(BUCKETS_COUNT);

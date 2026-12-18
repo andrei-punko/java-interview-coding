@@ -22,7 +22,7 @@ public class CustomLinkedHashSet<T> extends CustomHashSet<T> {
     public boolean remove(Object item) {
         final boolean result = super.remove(item);
         if (result) {
-            linkedList.remove((T) item);
+            linkedList.remove(item);
         }
         return result;
     }

@@ -1,6 +1,6 @@
 package by.andd3dfx.string;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 
 import static org.apache.commons.lang3.math.NumberUtils.min;
 
@@ -67,7 +67,7 @@ public class OneEditDistance {
     }
 
     private static boolean remainingPartsShouldBeEqual(String first, int from1, String second, int from2) {
-        return StringUtils.equals(
+        return Strings.CS.equals(
             first.substring(from1),
             second.substring(from2)
         );

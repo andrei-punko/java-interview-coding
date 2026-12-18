@@ -53,7 +53,7 @@ public class CustomHashMap<K, V> {
 
         int bucketNumber = determineBucketNumber(key);
         if (buckets[bucketNumber].isEmpty()) {
-            buckets[bucketNumber].add(new CustomEntry(key, value));
+            buckets[bucketNumber].add(new CustomEntry<>(key, value));
             size++;
             return null;
         }
@@ -66,7 +66,7 @@ public class CustomHashMap<K, V> {
             }
         }
 
-        buckets[bucketNumber].add(new CustomEntry(key, value));
+        buckets[bucketNumber].add(new CustomEntry<>(key, value));
         size++;
         return null;
     }
@@ -182,6 +182,7 @@ public class CustomHashMap<K, V> {
         return o1.equals(o2);
     }
 
+    @SuppressWarnings("unchecked")
     private void initialize() {
         buckets = new CustomLinkedList[BUCKETS_COUNT];
         for (var i = 0; i < BUCKETS_COUNT; i++) {

@@ -13,6 +13,7 @@ import java.util.NoSuchElementException;
 /**
  * @see <a href="https://youtu.be/u7Vyh567ljs">Video solution part1</a>, <a href="https://youtu.be/VBdYvDW8WL8">part2</a>
  */
+@SuppressWarnings("unchecked")
 public class CustomArrayList<T> implements List<T> {
 
     private static final int DEFAULT_INITIAL_SIZE = 10;
