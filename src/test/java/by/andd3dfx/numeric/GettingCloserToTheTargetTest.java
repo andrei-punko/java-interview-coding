@@ -29,6 +29,16 @@ public class GettingCloserToTheTargetTest {
             .t(10)
             .distance(1)
             .build();
+        Condition condition3 = Condition.builder()
+            .x0(10)
+            .y0(0)
+            .vx(0)
+            .vy(0)
+            .vRocket(1)
+            .t(1)
+            .distance(20)
+            .build();
+        assertThat(GettingCloserToTheTarget.isPossibleToReachTheTarget(condition3)).isFalse();
         assertThat(GettingCloserToTheTarget.isPossibleToReachTheTarget(condition2)).isTrue();
     }
 }

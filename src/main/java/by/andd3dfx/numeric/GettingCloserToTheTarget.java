@@ -30,7 +30,8 @@ public class GettingCloserToTheTarget {
         var vRocket = condition.vRocket;
         var t = condition.t;
         var distance = condition.distance;
-        return Math.pow(vRocket * t + distance, 2) >= Math.pow(x0 + vx * t, 2) + Math.pow(y0 + vy * t, 2);
+        var targetDistance = Math.hypot(x0 + vx * t, y0 + vy * t);
+        return Math.abs(targetDistance - distance) <= vRocket * t;
     }
 
     @Builder
