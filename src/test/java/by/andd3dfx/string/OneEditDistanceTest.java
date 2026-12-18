@@ -55,9 +55,13 @@ public class OneEditDistanceTest {
         assertThat(couldTransform("ab", "ba")).isFalse();       // same lengths
         assertThat(couldTransform("abcde", "abdm")).isFalse();  // different lengths
         assertThat(couldTransform("abdm", "abcde")).isFalse();  // different lengths
+        assertThat(couldTransform("abc", "abc")).isFalse();     // identical
+        assertThat(couldTransform("abcd", "axd")).isFalse();    // no valid skip position
 
         assertThat(couldTransformUsingLevenshteinDistance("ab", "ba")).isFalse();       // same lengths
         assertThat(couldTransformUsingLevenshteinDistance("abcde", "abdm")).isFalse();  // different lengths
         assertThat(couldTransformUsingLevenshteinDistance("abdm", "abcde")).isFalse();  // different lengths
+        assertThat(couldTransformUsingLevenshteinDistance("abc", "abc")).isFalse();     // identical
+        assertThat(couldTransformUsingLevenshteinDistance("abcd", "axd")).isFalse();    // no valid skip position
     }
 }

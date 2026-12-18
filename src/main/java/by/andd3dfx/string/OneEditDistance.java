@@ -47,13 +47,16 @@ public class OneEditDistance {
                     }
                 }
             }
-            return true;
+            return count == 1;
         }
 
         // Lengths differ by 1 - so need to remove/add one character
         var pos = 0;
         while (pos < len1 && pos < len2 && s1[pos] == s2[pos]) {
             pos++;
+        }
+        if (pos == Math.min(len1, len2)) {
+            return true;
         }
 
         if (pos + 1 < len1 && pos < len2 && s1[pos + 1] == s2[pos]) {
@@ -63,7 +66,7 @@ public class OneEditDistance {
             return remainingPartsShouldBeEqual(first, pos, second, pos + 1);
         }
 
-        return true;
+        return false;
     }
 
     private static boolean remainingPartsShouldBeEqual(String first, int from1, String second, int from2) {
@@ -74,7 +77,7 @@ public class OneEditDistance {
     }
 
     public static boolean couldTransformUsingLevenshteinDistance(String first, String second) {
-        return levenshteinDistance(first, second) <= 1;
+        return levenshteinDistance(first, second) == 1;
     }
 
     /**
