@@ -11,6 +11,8 @@ public class FindElementsOfArrayWhichNotPresentInAnotherArrayTest {
     public void findUsual() {
         assertThat(find(new Integer[]{-1, 2, 2, 5, 7}, new Integer[]{2, 5, 8, 8, 8}))
             .isEqualTo(new Integer[]{-1, 7});
+        assertThat(find(new Integer[]{5}, new Integer[]{1}))
+            .isEqualTo(new Integer[]{5});
     }
 
     @Test

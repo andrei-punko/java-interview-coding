@@ -26,7 +26,6 @@ public class FindElementsOfArrayWhichNotPresentInAnotherArray {
                 result.add(a[i]);
                 i++;
             } else if (a[i] > b[j]) {
-                result.add(b[j]);
                 j++;
             } else {
                 var element = a[i];
