@@ -5,6 +5,7 @@ import org.apache.commons.lang3.NotImplementedException;
 
 import java.util.Collection;
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 /**
  * @see <a href="https://youtu.be/vHjvNHBQP3o">Video solution</a>
@@ -252,6 +253,9 @@ public class CustomLinkedList<T> implements Collection<T> {
 
         @Override
         public E next() {
+            if (curr == null) {
+                throw new NoSuchElementException();
+            }
             var result = curr.value;
             curr = curr.next;
             return result;

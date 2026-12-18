@@ -12,13 +12,21 @@ public class DynamicInvocationHandler implements InvocationHandler {
     public Object invoke(Object proxy, Method method, Object[] args) {
         System.out.println("Invoked method: " + method.getName());
 
-        Integer arg = (Integer) args[0];
         switch (method.getName()) {
+            case "toString":
+                return "DynamicProxy";
+
+            case "hashCode":
+                return System.identityHashCode(proxy);
+
+            case "equals":
+                return proxy == args[0];
+
             case "performActionOne":
-                return addOperation.performActionOne(arg);
+                return addOperation.performActionOne((Integer) args[0]);
 
             case "performActionTwo":
-                return multiplyOperation.performActionTwo(arg);
+                return multiplyOperation.performActionTwo((Integer) args[0]);
 
             default:
                 return 42;

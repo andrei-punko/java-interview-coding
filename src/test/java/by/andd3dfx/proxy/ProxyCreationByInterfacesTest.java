@@ -26,5 +26,8 @@ public class ProxyCreationByInterfacesTest {
         assertThat(((SomeInterface2) proxyInstance).performActionTwo(10))
             .as("x4 value expected")
             .isEqualTo(100);
+        assertThat(proxyInstance.toString()).isEqualTo("DynamicProxy");
+        assertThat(proxyInstance.hashCode()).isEqualTo(System.identityHashCode(proxyInstance));
+        assertThat(proxyInstance.equals(proxyInstance)).isTrue();
     }
 }

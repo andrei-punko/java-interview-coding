@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -107,6 +108,15 @@ public class CustomLinkedListTest {
         assertThrows(IndexOutOfBoundsException.class, () -> linkedList.get(-1));
         assertThrows(IndexOutOfBoundsException.class, () -> linkedList.get(3));
         assertThrows(IndexOutOfBoundsException.class, () -> linkedList.get(5));
+    }
+
+    @Test
+    public void iteratorNextAfterEnd() {
+        CustomLinkedList<Integer> linkedList = new CustomLinkedList<>();
+        linkedList.add(1);
+        var iterator = linkedList.iterator();
+        assertThat(iterator.next()).isEqualTo(1);
+        assertThrows(NoSuchElementException.class, iterator::next);
     }
 
     @Test
