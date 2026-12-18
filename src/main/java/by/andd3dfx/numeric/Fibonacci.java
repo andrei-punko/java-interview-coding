@@ -36,7 +36,7 @@ public class Fibonacci {
         if (n < 0) throw new IllegalArgumentException("Number should be not less than 0!");
 
         for (int i = 2; i <= n; i++) {
-            map.put(n, map.get(n - 1) + map.get(n - 2));
+            map.put(i, map.get(i - 1) + map.get(i - 2));
         }
         return map.get(n);
     }

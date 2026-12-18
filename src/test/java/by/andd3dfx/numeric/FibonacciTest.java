@@ -39,6 +39,7 @@ public class FibonacciTest {
         assertThat(calculateDownTop(10)).isEqualTo(55);
         assertThat(calculateDownTop(6)).isEqualTo(8);
         assertThat(calculateDownTop(5)).isEqualTo(5);
+        assertThat(calculateDownTop(15)).isEqualTo(610);
     }
 
     @Test
