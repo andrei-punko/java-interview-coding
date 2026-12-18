@@ -10,6 +10,7 @@ package by.andd3dfx.multithreading.lock;
 public class CustomLock implements Lock {
 
     private boolean isLocked = false;
+    private Thread lockedBy;
 
     @Override
     public synchronized void lock() throws InterruptedException {
@@ -17,13 +18,17 @@ public class CustomLock implements Lock {
             wait();
         }
         isLocked = true;
+        lockedBy = Thread.currentThread();
         System.out.println("Locked...");
     }
 
     @Override
     public synchronized void unlock() {
-        isLocked = false;
-        System.out.println("Unlocked...");
-        notify();
+        if (lockedBy == Thread.currentThread()) {
+            isLocked = false;
+            lockedBy = null;
+            System.out.println("Unlocked...");
+            notifyAll();
+        }
     }
 }

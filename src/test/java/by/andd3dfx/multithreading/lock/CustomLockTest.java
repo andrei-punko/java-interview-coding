@@ -47,6 +47,27 @@ public class CustomLockTest {
     }
 
     @Test
+    public void unlockByAnotherThreadDoesNotReleaseLock() throws InterruptedException {
+        lock.lock();
+        CompletableFuture.runAsync(lock::unlock).join();
+
+        var locked = new CompletableFuture<Void>();
+        CompletableFuture.runAsync(() -> {
+            try {
+                lock.lock();
+                locked.complete(null);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        });
+        Thread.sleep(100);
+        assertFalse(locked.isDone());
+
+        lock.unlock();
+        locked.join();
+    }
+
+    @Test
     public void testLockReentrancy() throws InterruptedException {
         var future = CompletableFuture.runAsync(
             () -> new ReentrantLockWrapper(lock).outer()

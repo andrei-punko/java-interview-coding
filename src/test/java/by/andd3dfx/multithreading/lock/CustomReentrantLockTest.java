@@ -49,6 +49,27 @@ public class CustomReentrantLockTest {
     }
 
     @Test
+    public void doubleUnlockDoesNotBreakLock() throws InterruptedException {
+        lock.lock();
+        lock.unlock();
+        lock.unlock();
+        lock.lock();
+        lock.unlock();
+
+        var future = CompletableFuture.runAsync(() -> {
+            try {
+                lock.lock();
+                lock.unlock();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        });
+        await().atMost(ONE_SECOND)
+            .pollInterval(ONE_HUNDRED_MILLISECONDS)
+            .until(future::isDone);
+    }
+
+    @Test
     public void testLockReentrancy() {
         var future = CompletableFuture.runAsync(
             () -> new ReentrantLockWrapper(lock).outer()

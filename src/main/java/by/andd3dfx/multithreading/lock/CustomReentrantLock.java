@@ -32,8 +32,9 @@ public class CustomReentrantLock implements Lock {
 
             if (lockedCount == 0) {
                 isLocked = false;
+                lockedBy = null;
                 System.out.println("Unlocked...");
-                notify();
+                notifyAll();
             }
         }
     }
