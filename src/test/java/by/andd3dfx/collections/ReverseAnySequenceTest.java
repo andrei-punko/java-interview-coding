@@ -28,6 +28,7 @@ public class ReverseAnySequenceTest {
 
         Collections.reverse(list);
         assertThat(result).isEqualTo(list);
+        assertThat(ReverseAnySequence.reverseUsingRecursion(List.of())).isEqualTo(List.of());
     }
 
     @Test

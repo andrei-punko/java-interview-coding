@@ -40,6 +40,7 @@ public class MeanMedianModeTest {
     public void testQuartile1() {
         assertThat(quartile1(new int[]{1, 1, 1, 1})).isEqualTo(1.0);
         assertThat(quartile1(new int[]{5, 6, 7, 8, 1, 2, 3, 4})).isEqualTo(2.5);
+        assertThat(quartile1(new int[]{5})).isEqualTo(5.0);
     }
 
     @Test
@@ -52,5 +53,6 @@ public class MeanMedianModeTest {
     public void testQuartile3() {
         assertThat(quartile3(new int[]{1, 1, 1, 1})).isEqualTo(1.0);
         assertThat(quartile3(new int[]{5, 6, 7, 8, 1, 2, 3, 4})).isEqualTo(6.5);
+        assertThat(quartile3(new int[]{5})).isEqualTo(5.0);
     }
 }

@@ -12,6 +12,7 @@ public class CustomHashMap<K, V> {
 
     private CustomLinkedList<CustomEntry<K, V>>[] buckets;
     private V valueForNullKey;
+    private boolean containsNullKey;
     private int size = 0;
 
     public CustomHashMap() {
@@ -48,6 +49,10 @@ public class CustomHashMap<K, V> {
         if (key == null) {
             V oldValue = valueForNullKey;
             valueForNullKey = value;
+            if (!containsNullKey) {
+                containsNullKey = true;
+                size++;
+            }
             return oldValue;
         }
 
@@ -72,10 +77,23 @@ public class CustomHashMap<K, V> {
     }
 
     public boolean containsKey(Object key) {
-        return get(key) != null;
+        if (key == null) {
+            return containsNullKey;
+        }
+
+        int bucketNumber = determineBucketNumber(key);
+        for (var curr : buckets[bucketNumber]) {
+            if (checkEquality(key, curr.getKey())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean containsValue(V value) {
+        if (containsNullKey && checkEquality(value, valueForNullKey)) {
+            return true;
+        }
         for (var bucket : buckets) {
             for (var curr : bucket) {
                 if (checkEquality(value, curr.getValue())) {
@@ -88,8 +106,12 @@ public class CustomHashMap<K, V> {
 
     public V remove(Object key) {
         if (key == null) {
+            if (!containsNullKey) {
+                return null;
+            }
             var result = valueForNullKey;
             valueForNullKey = null;
+            containsNullKey = false;
             size--;
             return result;
         }
@@ -112,6 +134,9 @@ public class CustomHashMap<K, V> {
 
     public CustomHashSet<K> keySet() {
         CustomHashSet<K> result = new CustomHashSet<>();
+        if (containsNullKey) {
+            result.add(null);
+        }
         for (var iterator = keyIterator(); iterator.hasNext(); ) {
             result.add(iterator.next());
         }
@@ -167,10 +192,16 @@ public class CustomHashMap<K, V> {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
+        if (containsNullKey) {
+            sb.append("null->%s, ".formatted(valueForNullKey));
+        }
         for (var bucket : buckets) {
             for (var item : bucket) {
                 sb.append("%s->%s, ".formatted(item.getKey(), item.getValue()));
             }
+        }
+        if (sb.isEmpty()) {
+            return "{}";
         }
         return "{" + sb.substring(0, sb.length() - 2) + "}";
     }
@@ -189,6 +220,7 @@ public class CustomHashMap<K, V> {
             buckets[i] = new CustomLinkedList<>();
         }
         valueForNullKey = null;
+        containsNullKey = false;
         size = 0;
     }
 }

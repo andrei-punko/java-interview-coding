@@ -24,6 +24,10 @@ package by.andd3dfx.string;
 public class ConsecutiveCharacters {
 
     public static int maxPower(String s) {
+        if (s.isEmpty()) {
+            return 0;
+        }
+
         var n = s.length();
         char[] chars = s.toCharArray();
 

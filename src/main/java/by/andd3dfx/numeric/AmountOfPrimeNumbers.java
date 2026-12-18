@@ -46,6 +46,9 @@ public class AmountOfPrimeNumbers {
     }
 
     public static int determine_usingEratosthenesSieve(int n) {
+        if (n < 2) {
+            return 0;
+        }
         var isPrime = new boolean[n];
         Arrays.fill(isPrime, 2, n, true);
 
@@ -67,6 +70,9 @@ public class AmountOfPrimeNumbers {
     }
 
     public static int determine_usingEratosthenesSieveWithBitSet(int n) {
+        if (n < 2) {
+            return 0;
+        }
         var isPrime = new BitSet(n);
         isPrime.set(2, n);
 

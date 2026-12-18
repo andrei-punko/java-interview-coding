@@ -18,7 +18,7 @@ public class ReverseAnySequence {
     }
 
     public static <T> List<T> reverseUsingRecursion(List<T> list) {
-        if (list.size() == 1) {
+        if (list.size() <= 1) {
             return list;
         }
 

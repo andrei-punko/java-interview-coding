@@ -44,6 +44,9 @@ public class MeanMedianMode {
 
     public static double quartile1(int[] items) {
         var n = items.length;
+        if (n == 1) {
+            return items[0];
+        }
         int[] left = new int[n / 2];
 
         Arrays.sort(items);
@@ -57,6 +60,9 @@ public class MeanMedianMode {
 
     public static double quartile3(int[] items) {
         var n = items.length;
+        if (n == 1) {
+            return items[0];
+        }
         int[] right = new int[n / 2];
 
         Arrays.sort(items);

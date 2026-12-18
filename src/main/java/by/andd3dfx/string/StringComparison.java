@@ -33,12 +33,19 @@ public class StringComparison {
     private static final JaroWinklerSimilarity JARO_WINKLER_SIMILARITY = new JaroWinklerSimilarity();
 
     public static double serencen(String first, String second) {
+        if (first.length() < 2 || second.length() < 2) {
+            return first.equals(second) ? 1.0 : 0.0;
+        }
         return serencen(toBigram(first), toBigram(second));
     }
 
     public static double levensteinSimilarity(String first, String second) {
         double levensteinDistance = LEVENSHTEIN_DISTANCE.apply(first, second);
-        return 1.0 - levensteinDistance / Math.max(first.length(), second.length());
+        int maxLength = Math.max(first.length(), second.length());
+        if (maxLength == 0) {
+            return 1.0;
+        }
+        return 1.0 - levensteinDistance / maxLength;
     }
 
     public static double jaroWinklerSimilarity(String first, String second) {
@@ -57,8 +64,12 @@ public class StringComparison {
     }
 
     public static <T> double serencen(Set<T> set1, Set<T> set2) {
+        int totalSize = set1.size() + set2.size();
+        if (totalSize == 0) {
+            return 1.0;
+        }
         var intersection = new HashSet<>(set1);
         intersection.retainAll(set2);
-        return 2.0 * intersection.size() / (set1.size() + set2.size());
+        return 2.0 * intersection.size() / totalSize;
     }
 }

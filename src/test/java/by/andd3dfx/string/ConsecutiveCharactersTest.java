@@ -14,5 +14,6 @@ public class ConsecutiveCharactersTest {
 
         assertThat(ConsecutiveCharacters.maxPower("leetcode")).isEqualTo(2);
         assertThat(ConsecutiveCharacters.maxPower("abbcccddddeeeeedcba")).isEqualTo(5);
+        assertThat(ConsecutiveCharacters.maxPower("")).isEqualTo(0);
     }
 }

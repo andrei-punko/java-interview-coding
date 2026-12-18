@@ -224,6 +224,24 @@ public class CustomHashMapTest {
     }
 
     @Test
+    public void nullAndEmptyEdgeCases() {
+        var map = new CustomHashMap<Integer, String>();
+        assertThat(map.toString()).isEqualTo("{}");
+
+        map.put(null, "value");
+        assertThat(map.size()).isEqualTo(1);
+        assertThat(map.containsKey(null)).isTrue();
+        assertThat(map.containsValue("value")).isTrue();
+        assertThat(map.keySet().contains(null)).isTrue();
+        assertThat(map.remove(null)).isEqualTo("value");
+        assertThat(map.remove(null)).isNull();
+        assertThat(map.size()).isEqualTo(0);
+
+        map.put(1, null);
+        assertThat(map.containsKey(1)).isTrue();
+    }
+
+    @Test
     public void testToString() {
         var map = new CustomHashMap<>();
         map.put(2, 5);

@@ -106,6 +106,9 @@ public class CustomHashSet<T> implements Set<T> {
             final T item = it.next();
             sb.append(item).append(", ");
         }
+        if (sb.isEmpty()) {
+            return "[]";
+        }
         return "[" + sb.substring(0, sb.length() - 2) + "]";
     }
 }

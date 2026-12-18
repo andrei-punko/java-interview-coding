@@ -29,6 +29,8 @@ public class AmountOfPrimeNumbersTest {
     }
 
     private void check(Function<Integer, Integer> function) {
+        assertThat(function.apply(0)).isEqualTo(0);
+        assertThat(function.apply(1)).isEqualTo(0);
         assertThat(function.apply(2)).isEqualTo(0);
         assertThat(function.apply(3)).isEqualTo(1);
         assertThat(function.apply(4)).isEqualTo(2);

@@ -21,6 +21,7 @@ public class StringComparisonTest {
         assertSimilarity(levensteinSimilarity("Кирпичников", "Кирпичникова"), 0.917);
         assertSimilarity(levensteinSimilarity("Кирпичников", "Кирпинчиков"), 0.818);
         assertSimilarity(levensteinSimilarity("Кирпичников", "Икрпичников"), 0.818);
+        assertSimilarity(levensteinSimilarity("", ""), 1.0);
     }
 
     @Test
@@ -48,6 +49,9 @@ public class StringComparisonTest {
         assertThat(serencen("Василевский", "Василевские")).isEqualTo(0.9);
         assertThat(serencen("алкогольдегидрогеназа", "алкоголь гидропоника генезис"))
             .isCloseTo(0.5778, byLessThan(0.0001));
+        assertThat(serencen("", "")).isEqualTo(1.0);
+        assertThat(serencen("a", "a")).isEqualTo(1.0);
+        assertThat(serencen("a", "b")).isEqualTo(0.0);
     }
 
     @Test
@@ -57,5 +61,6 @@ public class StringComparisonTest {
         assertThat(serencen(Set.of(1, 2, 3), Set.of(3, 2, 1))).isEqualTo(1.0);
         assertThat(serencen(Set.of(1, 2, 3, 10), Set.of(1, 3, 2)))
             .isCloseTo(0.8571, byLessThan(1e-4));
+        assertThat(serencen(Set.of(), Set.of())).isEqualTo(1.0);
     }
 }

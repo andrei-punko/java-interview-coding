@@ -154,6 +154,17 @@ public class CustomHashSetTest {
     }
 
     @Test
+    public void nullAndEmptyEdgeCases() {
+        CustomHashSet<Integer> set = new CustomHashSet<>();
+        assertThat(set.toString()).isEqualTo("[]");
+        assertTrue(set.add(null));
+        assertThat(set.size()).isEqualTo(1);
+        assertTrue(set.remove(null));
+        assertFalse(set.remove(null));
+        assertThat(set.size()).isEqualTo(0);
+    }
+
+    @Test
     public void testToString() {
         CustomHashSet<String> set = new CustomHashSet<>();
         set.add("Andrei");
