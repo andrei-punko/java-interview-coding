@@ -23,6 +23,24 @@ public class PropertiesExtractorTest {
         assertThat(result).isEqualTo("Andrei VISA 123546");
     }
 
+    @Test
+    public void extractForObjectWithPrimitiveFields() throws IllegalAccessException {
+        var result = PropertiesExtractor.extract(new PrimitiveFields(42, 10000000000L));
+
+        assertThat(result).isEqualTo("42 10000000000");
+    }
+
+    public static class PrimitiveFields {
+
+        private int intValue;
+        private long longValue;
+
+        public PrimitiveFields(int intValue, long longValue) {
+            this.intValue = intValue;
+            this.longValue = longValue;
+        }
+    }
+
     public static class Person {
 
         private String name;

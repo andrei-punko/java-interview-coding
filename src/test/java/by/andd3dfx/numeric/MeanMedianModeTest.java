@@ -17,6 +17,7 @@ public class MeanMedianModeTest {
         assertThat(mean(new int[]{2, 2, 2, 2, 2})).isEqualTo(2.0);
         assertThat(mean(new int[]{1, 2, 3, 4})).isEqualTo(2.5);
         assertThat(mean(new int[]{1, 2, 3, 8})).isEqualTo(3.5);
+        assertThat(mean(new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE})).isEqualTo((double) Integer.MAX_VALUE);
     }
 
     @Test
@@ -24,6 +25,7 @@ public class MeanMedianModeTest {
         assertThat(median(new int[]{2, 2, 2, 2, 2})).isEqualTo(2.0);
         assertThat(median(new int[]{1, 2, 3, 4})).isEqualTo(2.5);
         assertThat(median(new int[]{1, 2, 3, 8})).isEqualTo(2.5);
+        assertThat(median(new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE})).isEqualTo((double) Integer.MAX_VALUE);
     }
 
     @Test

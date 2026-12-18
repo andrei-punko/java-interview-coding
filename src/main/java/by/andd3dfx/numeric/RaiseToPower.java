@@ -18,13 +18,16 @@ public class RaiseToPower {
 
     public static float apply(float a, int p) {
         boolean reversePowerFlag = (p < 0);
-        if (reversePowerFlag) {
-            p = -p;
-        }
+        long exponent = Math.abs((long) p);
 
         float result = 1;
-        for (int i = 0; i < p; i++) {
-            result *= a;
+        float base = a;
+        while (exponent > 0) {
+            if ((exponent & 1) == 1) {
+                result *= base;
+            }
+            base *= base;
+            exponent >>= 1;
         }
 
         if (reversePowerFlag) {
@@ -35,24 +38,22 @@ public class RaiseToPower {
 
     public static float applyEnhanced(float a, int p) {
         boolean reversePowerFlag = (p < 0);
-        if (reversePowerFlag) {
-            p = -p;
-        }
+        long exponent = Math.abs((long) p);
 
-        // Calculate a, a^2, a^4 , a^8 etc, until we get a^N, where N + 1 > p
-        TreeMap<Integer, Float> map = new TreeMap<>();
-        map.put(1, a);
-        for (int power = 1; 2 * power < p; power *= 2) {
+        // Calculate a, a^2, a^4 , a^8 etc, until we get a^N, where N + 1 > exponent
+        TreeMap<Long, Float> map = new TreeMap<>();
+        map.put(1L, a);
+        for (long power = 1; 2 * power < exponent; power *= 2) {
             map.put(2 * power, map.get(power) * map.get(power));
         }
 
         // Use {a, a^2, ...} to calculate a^P
-        NavigableSet<Integer> descendingKeySet = map.descendingKeySet();
+        NavigableSet<Long> descendingKeySet = map.descendingKeySet();
         float result = 1;
-        for (Integer power : descendingKeySet) {
-            while (p >= power) {
+        for (Long power : descendingKeySet) {
+            while (exponent >= power) {
                 result *= map.get(power);
-                p -= power;
+                exponent -= power;
                 // System.out.println(power);
             }
         }

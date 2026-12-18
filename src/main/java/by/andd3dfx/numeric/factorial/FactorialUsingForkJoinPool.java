@@ -26,13 +26,13 @@ public class FactorialUsingForkJoinPool implements IFactorial {
      * Based on <a href="https://www.baeldung.com/java-future#overview-of-forkjointask">article</a>
      */
     @AllArgsConstructor
-    public class FactorialRecursiveTask extends RecursiveTask<Integer> {
-        private Integer n;
+    public class FactorialRecursiveTask extends RecursiveTask<Long> {
+        private long n;
 
         @Override
-        protected Integer compute() {
+        protected Long compute() {
             if (n < 0) throw new IllegalArgumentException("n should be greater than 0");
-            if (n == 0) return 1;
+            if (n == 0) return 1L;
 
             var task = new FactorialRecursiveTask(n - 1);
             task.fork();

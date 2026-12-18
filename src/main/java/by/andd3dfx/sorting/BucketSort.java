@@ -49,20 +49,20 @@ public class BucketSort {
                 ((Long) element - (double) Long.MIN_VALUE) / ((double) Long.MAX_VALUE - (double) Long.MIN_VALUE));
         }
         if (element instanceof Double) {
-            return (int) ((BUCKETS_COUNT - 1) *
-                ((Double) element - Double.MIN_VALUE) / (Double.MAX_VALUE - Double.MIN_VALUE));
+            double normalized = ((Double) element / Double.MAX_VALUE + 1) / 2;
+            return (int) ((BUCKETS_COUNT - 1) * normalized);
         }
         if (element instanceof Float) {
-            return (int) ((BUCKETS_COUNT - 1) *
-                ((Float) element - Float.MIN_VALUE) / (Float.MAX_VALUE - Float.MIN_VALUE));
+            double normalized = ((double) (Float) element / Float.MAX_VALUE + 1) / 2;
+            return (int) ((BUCKETS_COUNT - 1) * normalized);
         }
         if (element instanceof Byte) {
             return (BUCKETS_COUNT - 1) *
                 ((Byte) element - Byte.MIN_VALUE) / (Byte.MAX_VALUE - Byte.MIN_VALUE);
         }
         if (element instanceof Short) {
-            return (BUCKETS_COUNT - 1) *
-                ((Short) element - Byte.MIN_VALUE) / (Short.MAX_VALUE - Short.MIN_VALUE);
+            return (int) ((BUCKETS_COUNT - 1) *
+                ((double) (Short) element - Short.MIN_VALUE) / ((double) Short.MAX_VALUE - Short.MIN_VALUE));
         }
 
         throw new UnsupportedOperationException("This type is not supported!");

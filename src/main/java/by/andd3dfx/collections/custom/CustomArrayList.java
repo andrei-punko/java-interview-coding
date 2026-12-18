@@ -181,12 +181,7 @@ public class CustomArrayList<T> implements List<T> {
 
     @Override
     public boolean contains(Object o) {
-        for (var item : array) {
-            if (item == o) {
-                return true;
-            }
-        }
-        return false;
+        return indexOf(o) >= 0;
     }
 
     @Override

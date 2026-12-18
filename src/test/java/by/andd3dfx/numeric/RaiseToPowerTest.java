@@ -34,6 +34,9 @@ public class RaiseToPowerTest {
         assertThat(RaiseToPower.apply(3f, -3))
             .as("3^-3 = 0.037037037")
             .isEqualTo(0.037037037f);
+        assertThat(RaiseToPower.apply(2f, Integer.MIN_VALUE))
+            .as("2^Integer.MIN_VALUE = 0")
+            .isEqualTo(0f);
     }
 
     @Test
@@ -64,5 +67,11 @@ public class RaiseToPowerTest {
         assertThat(RaiseToPower.applyEnhanced(3f, -3))
             .as("3^-3 = 0.037037037")
             .isEqualTo(0.037037037f);
+        assertThat(RaiseToPower.applyEnhanced(2f, 1073741825))
+            .as("2^1073741825 = Infinity")
+            .isEqualTo(Float.POSITIVE_INFINITY);
+        assertThat(RaiseToPower.applyEnhanced(2f, Integer.MIN_VALUE))
+            .as("2^Integer.MIN_VALUE = 0")
+            .isEqualTo(0f);
     }
 }

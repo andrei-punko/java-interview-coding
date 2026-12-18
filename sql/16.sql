@@ -22,4 +22,4 @@ insert into s_m(stadium_id, match_date) values (4, '2023-1-1');
 SELECT stadium_id, MAX(match_date) from s_m group by stadium_id;
 
 -- show for each stadium days from last match till today:
-SELECT stadium_id, (date_trunc('day', now()) - MAX(match_date)) as delta from s_m group by stadium_id order by delta;
+SELECT stadium_id, (CURRENT_DATE - MAX(match_date)) as delta from s_m group by stadium_id order by delta;

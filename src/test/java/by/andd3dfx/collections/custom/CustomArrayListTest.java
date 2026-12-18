@@ -342,6 +342,15 @@ public class CustomArrayListTest {
         assertThat(list.contains("Tikhon")).isTrue();
         assertThat(list.contains("Andrei")).isTrue();
         assertThat(list.contains("Isaac")).isFalse();
+        assertThat(list.contains(null)).isFalse();
+    }
+
+    @Test
+    public void testContainsForWrapperValueOutsideCache() {
+        List<Integer> list = new CustomArrayList<>();
+        list.add(1000);
+
+        assertThat(list.contains(1000)).isTrue();
     }
 
     @Test

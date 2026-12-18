@@ -75,4 +75,13 @@ public class StackWithMinSupportO1Test {
         stack.pop();
         assertThat(stack.getMin()).isEqualTo(1);
     }
+
+    @Test
+    public void popWhenMinValueOutsideIntegerCache() {
+        stack.push(300);
+        stack.push(200);
+
+        assertThat(stack.pop()).isEqualTo(200);
+        assertThat(stack.getMin()).isEqualTo(300);
+    }
 }

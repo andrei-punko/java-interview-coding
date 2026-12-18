@@ -45,7 +45,7 @@ public class ArrayRanges {
         ranges.add(draftRange);
 
         for (var value : values) {
-            if ((value - draftRange.right) <= 1) {
+            if ((long) value - draftRange.right <= 1) {
                 draftRange.right = value;
                 continue;
             }

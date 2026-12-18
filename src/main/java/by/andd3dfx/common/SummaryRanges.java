@@ -49,7 +49,7 @@ public class SummaryRanges {
         ranges.add(draftRange);
 
         for (var value : nums) {
-            if ((value - draftRange.right) <= 1) {
+            if ((long) value - draftRange.right <= 1) {
                 draftRange.right = value;
                 continue;
             }

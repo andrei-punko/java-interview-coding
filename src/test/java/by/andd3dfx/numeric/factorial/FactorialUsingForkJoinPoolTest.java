@@ -22,4 +22,9 @@ public class FactorialUsingForkJoinPoolTest extends AbstractFactorialTest {
         assertThat(ex.getCause().getMessage())
             .isEqualTo("java.lang.IllegalArgumentException: n should be greater than 0");
     }
+
+    @Test
+    public void calcFor13() {
+        assertThat(instance.calc(13)).isEqualTo(6227020800L);
+    }
 }

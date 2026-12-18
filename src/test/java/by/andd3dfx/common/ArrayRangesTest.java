@@ -49,4 +49,10 @@ public class ArrayRangesTest {
         assertThat(ranges.compact(new int[]{1, 4, 5, 2, 3, 9, 5, 8, 2, 11, 0}))
             .isEqualTo("0-5,8-9,11");
     }
+
+    @Test
+    public void compactForExtremeValues() {
+        assertThat(ranges.compact(new int[]{Integer.MIN_VALUE, Integer.MAX_VALUE}))
+            .isEqualTo("-2147483648,2147483647");
+    }
 }

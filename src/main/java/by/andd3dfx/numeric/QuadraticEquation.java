@@ -6,10 +6,11 @@ package by.andd3dfx.numeric;
 public class QuadraticEquation {
 
     public static double[] solve(int a, int b, int c) {
-        var d = b * b - 4 * a * c;
+        double d = (double) b * b - 4.0 * a * c;
         if (d < 0) {
             return null;
         }
-        return new double[]{(-b - Math.sqrt(d)) / (2 * a), (-b + Math.sqrt(d)) / (2 * a)};
+        double denominator = 2.0 * a;
+        return new double[]{(-(double) b - Math.sqrt(d)) / denominator, (-(double) b + Math.sqrt(d)) / denominator};
     }
 }

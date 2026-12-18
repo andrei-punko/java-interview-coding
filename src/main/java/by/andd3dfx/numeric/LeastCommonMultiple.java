@@ -76,6 +76,6 @@ public class LeastCommonMultiple {
     }
 
     private static int findForPair(int a, int b) {
-        return (a * b) / GreatestCommonDivisor.determineUsingLoop(a, b);
+        return a / GreatestCommonDivisor.determineUsingLoop(a, b) * b;
     }
 }

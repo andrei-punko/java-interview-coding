@@ -24,6 +24,7 @@ public class LeastCommonMultipleTest {
         assertThat(find(new int[]{6240, 6800})).isEqualTo(530_400);
 
         assertThat(find(new int[]{6, 9, 20})).isEqualTo(180);
+        assertThat(find(new int[]{100000, 100000})).isEqualTo(100000);
     }
 
     @Test
@@ -41,5 +42,6 @@ public class LeastCommonMultipleTest {
         assertThat(find_usingGCD(new int[]{6240, 6800})).isEqualTo(530_400);
 
         assertThat(find_usingGCD(new int[]{6, 9, 20})).isEqualTo(180);
+        assertThat(find_usingGCD(new int[]{100000, 100000})).isEqualTo(100000);
     }
 }

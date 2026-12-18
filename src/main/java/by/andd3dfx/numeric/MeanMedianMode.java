@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 public class MeanMedianMode {
 
     public static double mean(int[] items) {
-        return Arrays.stream(items).sum() / (double) items.length;
+        return Arrays.stream(items).mapToLong(i -> i).sum() / (double) items.length;
     }
 
     public static double median(int[] items) {
@@ -18,7 +18,7 @@ public class MeanMedianMode {
 
         int n = items.length;
         if (n % 2 == 0) {
-            return (items[n / 2 - 1] + items[n / 2]) / 2.0;
+            return ((long) items[n / 2 - 1] + items[n / 2]) / 2.0;
         }
         return items[n / 2];
     }

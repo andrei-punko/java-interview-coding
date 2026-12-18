@@ -11,7 +11,7 @@ create TABLE insects (
 );
 
 create TABLE bees (
-	can_collect_honey smallint
+	can_collect_honey BOOLEAN
 ) INHERITS (insects);
 
 -- Если мы сделаем insert в одну из этих таблиц, то добавляемая строка появится только в той таблицу, в которую мы ее добавляем.

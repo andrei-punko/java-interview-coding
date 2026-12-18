@@ -25,7 +25,7 @@ public class PropertiesExtractor {
                 continue;
             }
 
-            if (isPrimitiveOrString(value)) {
+            if (isPrimitiveOrString(field)) {
                 result.add(String.valueOf(value));
             } else {
                 result.add(extract(value));
@@ -46,7 +46,7 @@ public class PropertiesExtractor {
         return java.lang.reflect.Modifier.isStatic(field.getModifiers());
     }
 
-    private static boolean isPrimitiveOrString(Object obj) {
-        return obj.getClass().isPrimitive() || obj.getClass().getName().equals("java.lang.String");
+    private static boolean isPrimitiveOrString(Field field) {
+        return field.getType().isPrimitive() || field.getType().getName().equals("java.lang.String");
     }
 }

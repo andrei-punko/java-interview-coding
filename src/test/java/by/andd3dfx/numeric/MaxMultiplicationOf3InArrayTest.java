@@ -36,5 +36,8 @@ public class MaxMultiplicationOf3InArrayTest {
         assertThat(find(new int[]{-1, -3, -4, -2, -1}))
             .as("All negative")
             .isEqualTo(-2L);
+        assertThat(find(new int[]{1_000_000, 1_000_000, 1_000_000}))
+            .as("Large product")
+            .isEqualTo(1_000_000_000_000_000_000L);
     }
 }

@@ -30,7 +30,7 @@ public class StackWithMinSupportO1 {
     }
 
     public int pop() {
-        var result = stack.pop();
+        int result = stack.pop();
         if (minHistoryStack.peek() == result) {
             minHistoryStack.pop();
         }

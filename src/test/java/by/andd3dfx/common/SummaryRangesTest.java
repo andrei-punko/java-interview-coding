@@ -19,6 +19,9 @@ public class SummaryRangesTest {
             .isEqualTo(List.of("0", "2->4", "6", "8->9"));
 
         assertThat(SummaryRanges.summaryRanges(new int[]{-2147483648, 0, 2, 3, 4, 6, 8, 9}))
-            .isEqualTo(List.of("-2147483648->0", "2->4", "6", "8->9"));
+            .isEqualTo(List.of("-2147483648", "0", "2->4", "6", "8->9"));
+
+        assertThat(SummaryRanges.summaryRanges(new int[]{Integer.MIN_VALUE, Integer.MAX_VALUE}))
+            .isEqualTo(List.of("-2147483648", "2147483647"));
     }
 }
