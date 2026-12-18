@@ -31,11 +31,10 @@ public class FrobeniusCoinProblem {
         for (int nominal : nominals) {
             result *= nominal;
         }
-        System.out.println(result);
         return result;
     }
 
     private static int determineStartingValueEnhanced(int[] nominals) {
-        return LeastCommonMultiple.find(nominals);
+        return determineStartingValuePrimitive(nominals);
     }
 }

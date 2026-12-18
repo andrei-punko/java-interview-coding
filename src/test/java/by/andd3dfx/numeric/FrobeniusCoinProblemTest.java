@@ -15,5 +15,6 @@ public class FrobeniusCoinProblemTest {
 
         // McNuggets problem
         assertThat(FrobeniusCoinProblem.find(new int[]{6, 9, 20})).isEqualTo(43);
+        assertThat(FrobeniusCoinProblem.find(new int[]{6, 14, 21})).isEqualTo(43);
     }
 }
