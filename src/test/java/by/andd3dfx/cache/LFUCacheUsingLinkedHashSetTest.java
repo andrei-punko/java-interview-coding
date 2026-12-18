@@ -76,6 +76,20 @@ public class LFUCacheUsingLinkedHashSetTest {
     }
 
     @Test
+    public void putUpdatesRecencyForExistingKey() {
+        var cache = new LFUCacheUsingLinkedHashSet<Integer, Integer>(2);
+        cache.put(1, 10);
+        cache.put(2, 20);
+        cache.get(2);
+        cache.put(1, 11);
+
+        cache.put(3, 30);
+
+        assertThat(cache.get(1)).isEqualTo(11);
+        assertThat(cache.get(2)).isNull();
+    }
+
+    @Test
     public void determineKeyToDelete() {
         var cache = new LFUCacheUsingLinkedHashSet<Integer, Integer>(2);
         cache.put(2, 100);

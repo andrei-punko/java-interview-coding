@@ -61,6 +61,8 @@ public class LFUCacheUsingLinkedHashSet<K, V> {
             Item item = map.get(key);
             item.value = value;
             item.hitsCount++;
+            keySet.remove(key);
+            keySet.add(key);
             log.debug("PUT: increased hits counter for key={}", key);
             return;
         }
