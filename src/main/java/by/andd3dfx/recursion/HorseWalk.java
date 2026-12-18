@@ -40,7 +40,7 @@ public class HorseWalk {
 
             int[][] board = new int[size][size];
             int positionNumber = 0;
-            for (Cell cell : log.stream().toList()) {
+            for (Cell cell : log.reversed()) {
                 positionNumber++;
                 board[cell.x][cell.y] = positionNumber;
             }

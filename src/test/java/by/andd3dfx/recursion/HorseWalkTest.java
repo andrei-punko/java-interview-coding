@@ -87,6 +87,18 @@ public class HorseWalkTest {
     }
 
     @Test
+    public void logToStringOutputsRouteInDirectOrder() {
+        Deque<HorseWalk.Cell> log = new ArrayDeque<>();
+        log.push(new HorseWalk.Cell(0, 0));
+        log.push(new HorseWalk.Cell(0, 1));
+        log.push(new HorseWalk.Cell(1, 1));
+        log.push(new HorseWalk.Cell(1, 0));
+        HorseWalk.Solution solution = new HorseWalk.Solution(true, new boolean[2][2], log);
+
+        assertThat(solution.logToString()).isEqualTo("1\t2\t\n4\t3\t\n");
+    }
+
+    @Test
     public void cell() {
         assertThat(new HorseWalk.Cell(0, 0).convertToCheckMateCoordinateSystem()).isEqualTo("a1");
         assertThat(new HorseWalk.Cell(2, 3).convertToCheckMateCoordinateSystem()).isEqualTo("c4");
