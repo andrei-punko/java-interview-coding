@@ -53,4 +53,24 @@ public class FileSystemPathTest {
 
         assertThat(path.getPath()).isEqualTo("/a/b/c/d/f/g");
     }
+
+    @Test
+    public void stateIsUpdatedForAbsoluteAndCurrentDirPaths() {
+        FileSystemPath path = new FileSystemPath("/a/b/c/d");
+        path.cd("/f/g/h");
+        path.cd("x");
+        assertThat(path.getPath()).isEqualTo("/f/g/h/x");
+
+        path.cd("./y");
+        path.cd("../z");
+        assertThat(path.getPath()).isEqualTo("/f/g/h/x/z");
+    }
+
+    @Test
+    public void cdParentFromRootStaysAtRoot() {
+        FileSystemPath path = new FileSystemPath("/a/b");
+        path.cd("../../..");
+
+        assertThat(path.getPath()).isEqualTo("/");
+    }
 }

@@ -38,7 +38,9 @@ public class FileSystemPath {
 
         String[] directories = path.split("/");
         for (String directory : directories) {
-            deque.addLast(directory);
+            if (!directory.isEmpty()) {
+                deque.addLast(directory);
+            }
         }
     }
 
@@ -48,21 +50,24 @@ public class FileSystemPath {
 
     private String process(String newPath) {
         if (newPath.startsWith("/")) {
-            return newPath;
+            deque.clear();
+            newPath = newPath.substring(1);
+        } else if (newPath.startsWith("./")) {
+            newPath = newPath.substring(2);
         }
 
-        if (newPath.startsWith("./")) {
-            return path + newPath.substring(1);
-        }
-
-        String[] directories = newPath.split("/");
-        for (String directory : directories) {
-            if (directory.equals("..")) {
-                deque.removeLast();
-            } else {
-                deque.addLast(directory);
+        if (!newPath.isEmpty()) {
+            String[] directories = newPath.split("/");
+            for (String directory : directories) {
+                if (directory.equals("..")) {
+                    if (!deque.isEmpty()) {
+                        deque.removeLast();
+                    }
+                } else if (!directory.isEmpty()) {
+                    deque.addLast(directory);
+                }
             }
         }
-        return String.join("/", deque);
+        return "/" + String.join("/", deque);
     }
 }
