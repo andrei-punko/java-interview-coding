@@ -16,10 +16,14 @@ public class ShiftCharactersAndCapitalizeVowels {
         char[] chars = str.toCharArray();
         for (int i = 0; i < chars.length; i++) {
             char c = chars[i];
-            int index = ALPHABET.indexOf(c);
+            int index = ALPHABET.indexOf(Character.toLowerCase(c));
             if (index != -1) {
-                index = (index + 1) % ALPHABET.length();
-                chars[i] = capitalizeVowel(ALPHABET.charAt(index));
+                var targetIndex = (index + 1) % ALPHABET.length();
+                char newCharValue = ALPHABET.charAt(targetIndex);
+                if (Character.isUpperCase(c)) {
+                    newCharValue = Character.toUpperCase(newCharValue);
+                }
+                chars[i] = capitalizeVowel(newCharValue);
             }
         }
         return new String(chars);

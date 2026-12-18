@@ -16,4 +16,10 @@ public class ShiftCharactersAndCapitalizeVowelsTest {
     public void capitalizingRequired() {
         assertThat(apply("tower")).isEqualTo("Upxfs");
     }
+
+    @Test
+    public void capitalizingRequiredWithUppercaseLetters() {
+        assertThat(apply("Hello")).isEqualTo("Ifmmp");
+        assertThat(apply("Zz")).isEqualTo("AA");
+    }
 }
