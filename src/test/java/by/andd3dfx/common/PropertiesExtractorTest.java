@@ -30,6 +30,24 @@ public class PropertiesExtractorTest {
         assertThat(result).isEqualTo("42 10000000000");
     }
 
+    @Test
+    public void extractForCyclicObject() throws IllegalAccessException {
+        var node = new CyclicNode("value");
+        node.next = node;
+
+        assertThat(PropertiesExtractor.extract(node)).isEqualTo("value");
+    }
+
+    public static class CyclicNode {
+
+        private String name;
+        private CyclicNode next;
+
+        public CyclicNode(String name) {
+            this.name = name;
+        }
+    }
+
     public static class PrimitiveFields {
 
         private int intValue;

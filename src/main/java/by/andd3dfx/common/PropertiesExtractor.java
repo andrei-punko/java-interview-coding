@@ -2,7 +2,10 @@ package by.andd3dfx.common;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Write a function that accept one argument of object type and print all values of own properties (that are not
@@ -12,6 +15,13 @@ import java.util.List;
 public class PropertiesExtractor {
 
     public static String extract(Object obj) throws IllegalAccessException {
+        return extract(obj, Collections.newSetFromMap(new IdentityHashMap<>()));
+    }
+
+    private static String extract(Object obj, Set<Object> visited) throws IllegalAccessException {
+        if (!visited.add(obj)) {
+            return "";
+        }
         List<String> result = new ArrayList<>();
 
         Field[] fields = obj.getClass().getDeclaredFields();
@@ -28,9 +38,13 @@ public class PropertiesExtractor {
             if (isPrimitiveOrString(field)) {
                 result.add(String.valueOf(value));
             } else {
-                result.add(extract(value));
+                var nested = extract(value, visited);
+                if (!nested.isEmpty()) {
+                    result.add(nested);
+                }
             }
         }
+        visited.remove(obj);
         return String.join(" ", result);
     }
 
